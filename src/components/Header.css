@@ -1,0 +1,30 @@
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 50px;
+    padding: 0 16px;
+    background-color: var(--color-panel);
+    border-radius: var(--radius);
+    box-shadow: 0 4px 14px rgba(15, 23, 41, 0.25);
+}
+
+.profile-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 10px;
+    background-color: var(--color-panel-light);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    font-size: 0.85rem;
+}
+
+.profile-avatar {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    background-color: #64748b;
+    border-radius: 50%;
+}

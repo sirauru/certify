@@ -1,0 +1,128 @@
+.template-panel {
+    display: flex;
+    flex-direction: column;
+    padding-right: 10px;
+}
+
+.template-body {
+    position: relative;
+    display: flex;
+    flex: 1;
+    gap: 10px;
+    min-height: 0;
+}
+
+.template-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.rail-button {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    color: var(--color-muted);
+}
+
+.rail-button--active {
+    background-color: var(--color-panel-light);
+    color: var(--color-text);
+}
+
+.template-list {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-right: 4px;
+    overflow-y: auto;
+    list-style: none;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) transparent;
+}
+
+.template-card {
+    display: block;
+    width: 100%;
+    padding: 3px;
+    background: transparent;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.template-card--selected {
+    background-color: rgba(134, 217, 180, 0.08);
+    border-color: var(--color-accent);
+}
+
+.template-thumb {
+    display: block;
+    height: 110px;
+    padding: 8px 12px;
+    background-color: #5d6e7e;
+    border-radius: 8px;
+}
+
+.template-sheet {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    height: 100%;
+    padding: 6px 6px 4px;
+    background-color: #ffffff;
+    border: 1.5px solid var(--accent);
+    border-radius: 3px;
+}
+
+.template-sheet-title {
+    font-size: 0.45rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.template-sheet-name {
+    font-size: 0.6rem;
+    font-weight: 600;
+    color: #111827;
+}
+
+.template-sheet-line {
+    width: 70%;
+    height: 2px;
+    background-color: #cbd5e1;
+    border-radius: 1px;
+}
+
+.template-sheet-line--short {
+    width: 50%;
+}
+
+.template-seal {
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    background-color: var(--seal);
+    border-radius: 50%;
+    transform: translateX(-50%);
+}
+
+.template-name {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.8rem;
+    color: var(--color-text);
+}

@@ -1,0 +1,21 @@
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.logo-icon {
+    width: 1.4em;
+    height: 1.4em;
+    color: var(--color-accent);
+}
+
+.logo-text--light {
+    color: var(--color-text);
+}
+
+.logo-text--dark {
+    color: #111827;
+}

@@ -1,0 +1,48 @@
+:root {
+    --color-page: #e8f0f8;
+    --color-panel: #0f1729;
+    --color-panel-light: #1a2540;
+    --color-border: #2a3654;
+    --color-text: #f1f5f9;
+    --color-muted: #8b98b1;
+    --color-accent: #86d9b4;
+    --color-accent-dark: #0f1729;
+    --color-heading: #0f1729;
+    --radius: 10px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Inter", sans-serif;
+    background-color: var(--color-page);
+    color: var(--color-text);
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
