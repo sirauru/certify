@@ -12,12 +12,13 @@
 }
 
 .certificate-inner {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     height: 100%;
     padding: 10px 14px 8px;
-    border: 1.5px solid var(--color-accent);
+    border: 1.5px solid var(--cert-secondary);
     text-align: center;
 }
 
@@ -25,11 +26,23 @@
     font-size: 0.8rem;
 }
 
+.certificate .logo-icon {
+    color: var(--cert-secondary);
+}
+
+.certificate-logo {
+    max-width: 120px;
+    max-height: 28px;
+    object-fit: contain;
+}
+
 .certificate-heading {
+    overflow-wrap: anywhere;
     margin-top: 12px;
     font-size: 1.4rem;
     font-weight: 700;
     line-height: 1.1;
+    color: var(--cert-primary);
 }
 
 .certificate-intro {
@@ -41,12 +54,15 @@
     margin-top: 2px;
     font-size: 1.3rem;
     font-weight: 500;
+    color: var(--cert-primary);
+    overflow-wrap: anywhere;
 }
 
 .certificate-title {
     margin-top: 10px;
     font-size: 1rem;
     font-weight: 500;
+    color: var(--cert-primary);
 }
 
 .certificate-description {
@@ -64,17 +80,139 @@
 }
 
 .signature-block {
-    min-width: 80px;
+    width: 30%;
 }
 
-.signature-script {
-    font-family: "Dancing Script", cursive;
-    font-size: 1rem;
-    line-height: 1;
+.signature-space {
+    height: 28px;
 }
 
-.signature-label {
+.signature-image {
+    display: block;
+    max-width: 90px;
+    max-height: 28px;
+    margin: 0 auto;
+    object-fit: contain;
+}
+
+.certificate-date {
+    margin-top: 6px;
+    font-size: 0.6rem;
+} 
+
+.signature-name {
+    overflow-wrap: anywhere;
     padding-top: 2px;
-    border-top: 1px solid #cbd5e1;
+    border-top: 1px solid var(--cert-secondary);
+    font-size: 0.55rem;
+    font-weight: 600;
+}
+
+.signature-role {
     font-size: 0.5rem;
+    color: #475569;
+}
+
+.certificate[data-template="academic-excellence"],
+.certificate[data-template="outstanding-achievement"] {
+    background-color: #fdf9ee;
+}
+
+.certificate[data-template="academic-excellence"] .certificate-inner::after,
+.certificate[data-template="outstanding-achievement"] .certificate-inner::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    pointer-events: none;
+    background:
+        linear-gradient(var(--cert-primary), var(--cert-primary)) top left / 16px 2px no-repeat,
+        linear-gradient(var(--cert-primary), var(--cert-primary)) top left / 2px 16px no-repeat,
+        linear-gradient(var(--cert-primary), var(--cert-primary)) top right / 16px 2px no-repeat,
+        linear-gradient(var(--cert-primary), var(--cert-primary)) top right / 2px 16px no-repeat,
+        linear-gradient(var(--cert-primary), var(--cert-primary)) bottom left / 16px 2px no-repeat,
+        linear-gradient(var(--cert-primary), var(--cert-primary)) bottom left / 2px 16px no-repeat,
+        linear-gradient(var(--cert-primary), var(--cert-primary)) bottom right / 16px 2px no-repeat,
+        linear-gradient(var(--cert-primary), var(--cert-primary)) bottom right / 2px 16px no-repeat;
+}
+
+.certificate[data-template="academic-excellence"] {
+    font-family: "Playfair Display", serif;
+}
+
+.certificate[data-template="academic-excellence"] .certificate-inner {
+    border: 3px double var(--cert-secondary);
+}
+
+.certificate[data-template="academic-excellence"] .certificate-inner::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px solid var(--cert-secondary);
+    pointer-events: none;
+}
+
+.certificate[data-template="course-completion"] {
+    font-family: "Poppins", sans-serif;
+    background:
+        linear-gradient(135deg, var(--cert-secondary) 0 9%, transparent 9%),
+        linear-gradient(-45deg, var(--cert-primary) 0 9%, transparent 9%),
+        #ffffff;
+}
+
+.certificate[data-template="course-completion"] .certificate-inner {
+    border: 1px solid var(--cert-secondary);
+    border-radius: 6px;
+}
+
+.certificate[data-template="employee-of-the-month"] {
+    font-family: "Cinzel", serif;
+    background-color: #fffef9;
+}
+
+.certificate[data-template="employee-of-the-month"] .certificate-heading {
+    letter-spacing: 0.05em;
+}
+
+.certificate[data-template="employee-of-the-month"] .certificate-inner {
+    border: 6px solid transparent;
+    background:
+        linear-gradient(#fffef9, #fffef9) padding-box,
+        linear-gradient(135deg, var(--cert-secondary), #f6e7a8 50%, var(--cert-secondary)) border-box;
+}
+
+.certificate[data-template="employee-of-the-month"] .certificate-inner::before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border: 1px solid var(--cert-secondary);
+    pointer-events: none;
+}
+
+.certificate[data-template="workshop-participation"] {
+    font-family: "Poppins", sans-serif;
+    background:
+        radial-gradient(circle at 0% 0%, color-mix(in srgb, var(--cert-secondary) 55%, transparent) 0 22%, transparent 22.5%),
+        radial-gradient(circle at 100% 100%, color-mix(in srgb, var(--cert-primary) 35%, transparent) 0 26%, transparent 26.5%),
+        radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--cert-secondary) 25%, transparent) 0 12%, transparent 12.5%),
+        #ffffff;
+}
+
+.certificate[data-template="workshop-participation"] .certificate-inner {
+    border: none;
+}
+
+.certificate[data-template="outstanding-achievement"] {
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+.certificate[data-template="outstanding-achievement"] .certificate-inner {
+    border: 2px solid var(--cert-secondary);
+}
+
+.certificate[data-template="outstanding-achievement"] .certificate-inner::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px solid var(--cert-secondary);
+    pointer-events: none;
 }

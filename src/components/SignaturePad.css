@@ -1,0 +1,63 @@
+.signature-dialog {
+    width: min(560px, calc(100% - 32px));
+    margin: auto;
+    padding: 18px 16px;
+    background-color: var(--color-panel);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    color: var(--color-text);
+}
+
+.signature-dialog::backdrop {
+    background-color: rgba(15, 23, 41, 0.7);
+}
+
+.signature-title {
+    margin-bottom: 4px;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.signature-hint {
+    margin-bottom: 12px;
+    font-size: 0.8rem;
+    color: var(--color-muted);
+}
+
+.signature-canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 5 / 2;
+    background-color: #ffffff;
+    border-radius: 6px;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.signature-pad-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.pad-button {
+    height: 34px;
+    padding: 0 14px;
+    background-color: var(--color-panel-light);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    font-size: 0.8rem;
+}
+
+.pad-button--primary {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    font-weight: 600;
+    color: var(--color-accent-dark);
+}
+
+.pad-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

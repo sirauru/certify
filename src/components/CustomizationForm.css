@@ -58,6 +58,10 @@
     padding-left: 30px;
 }
 
+.form-control[type="date"] {
+    color-scheme: dark;
+}
+
 .form-control:focus-visible,
 .visually-hidden:focus-visible + .upload-control {
     outline: 2px solid var(--color-accent);
@@ -170,5 +174,81 @@
 }
 
 .link-button:hover {
+    color: var(--color-text);
+}
+
+.signature-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.signature-actions .upload-control {
+    flex: 1;
+    justify-content: center;
+}
+
+.signature-actions .upload-control--icon {
+    flex: 0 0 36px;
+    padding: 0;
+}
+
+.signer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.signer-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+    background-color: rgba(26, 37, 64, 0.5);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+}
+
+.signer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.signer-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.signer-remove {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    background: none;
+    border: none;
+    border-radius: 6px;
+    color: var(--color-muted);
+}
+
+.signer-remove:hover {
+    background-color: var(--color-panel-light);
+    color: var(--color-text);
+}
+
+.add-signer-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 32px;
+    background: transparent;
+    border: 1px dashed var(--color-border);
+    border-radius: 6px;
+    font-size: 0.8rem;
+    color: var(--color-muted);
+}
+
+.add-signer-button:hover {
+    border-color: var(--color-accent);
     color: var(--color-text);
 }

@@ -109,17 +109,6 @@
     width: 50%;
 }
 
-.template-seal {
-    position: absolute;
-    bottom: 5px;
-    left: 50%;
-    width: 14px;
-    height: 14px;
-    background-color: var(--seal);
-    border-radius: 50%;
-    transform: translateX(-50%);
-}
-
 .template-name {
     display: block;
     margin-top: 6px;

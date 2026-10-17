@@ -17,7 +17,6 @@ function TemplateCard({ template, isSelected, onSelect }) {
                     <span className="template-sheet-name">Jane Doe</span>
                     <span className="template-sheet-line"></span>
                     <span className="template-sheet-line template-sheet-line--short"></span>
-                    <span className="template-seal"></span>
                 </span>
             </span>
             <span className="template-name">{template.name}</span>
