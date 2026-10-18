@@ -1,24 +1,28 @@
-import { Download, Link2, Mail, Plus, Upload } from "lucide-react";
+import { Download, Link2, Mail, Move, Plus, Upload } from "lucide-react";
 import SignerFields from "./SignerFields";
 import placeholders from "../data/placeholders";
+import { CERTIFICATE_TYPES } from "../data/certificateTypes";
 import { MAX_SIGNERS } from "../data/initialFormData";
 import "./CustomizationForm.css";
 
-const certificateTypes = ["Award", "Diploma", "Achievement"];
-
 function CustomizationForm({
     formData,
+    template,
     onChange,
     onFileChange,
     onSignerChange,
     onAddSigner,
-    onRemoveSigner
+    onRemoveSigner,
+    onDownloadPdf,
+    isExporting,
+    exportError,
+    onEditLayout
 }) {
     const handleSubmit = (event) => {
         event.preventDefault();
     };
 
-    const typeOptions = certificateTypes.map((type) => (
+    const typeOptions = CERTIFICATE_TYPES.map((type) => (
         <option key={type} value={type}>{type}</option>
     ));
 
@@ -58,7 +62,7 @@ function CustomizationForm({
                                 name="heading"
                                 className="form-control"
                                 type="text"
-                                placeholder={placeholders.heading}
+                                placeholder={template.heading}
                                 value={formData.heading}
                                 onChange={onChange}
                             />
@@ -85,18 +89,6 @@ function CustomizationForm({
                                 type="text"
                                 placeholder="Jane Doe"
                                 value={formData.recipientName}
-                                onChange={onChange}
-                            />
-                        </div>
-                        <div className="form-field">
-                            <label className="form-label" htmlFor="certificate-title">Certificate Title</label>
-                            <input
-                                id="certificate-title"
-                                name="certificateTitle"
-                                className="form-control"
-                                type="text"
-                                placeholder={placeholders.certificateTitle}
-                                value={formData.certificateTitle}
                                 onChange={onChange}
                             />
                         </div>
@@ -170,12 +162,21 @@ function CustomizationForm({
                     </div>
                 </div>
 
+                <button type="button" className="secondary-button" onClick={onEditLayout}>
+                    <Move size={14} aria-hidden="true" />
+                    <span>Edit Layout</span>
+                </button>
                 <button type="submit" className="primary-button">Generate Certificate</button>
 
                 <div className="form-actions">
-                    <button type="button" className="link-button">
+                    <button
+                        type="button"
+                        className="link-button"
+                        onClick={onDownloadPdf}
+                        disabled={isExporting}
+                    >
                         <Download size={14} aria-hidden="true" />
-                        <span>Download PDF</span>
+                        <span>{isExporting ? "Preparing PDF..." : "Download PDF"}</span>
                     </button>
                     <button type="button" className="link-button">
                         <Mail size={14} aria-hidden="true" />
@@ -186,6 +187,7 @@ function CustomizationForm({
                         <span>Share via Link</span>
                     </button>
                 </div>
+                {exportError && <p className="form-error" role="alert">{exportError}</p>}
             </form>
         </section>
     );

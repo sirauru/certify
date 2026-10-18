@@ -1,0 +1,14 @@
+.canvas-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.canvas-header .panel-title {
+    margin-bottom: 0;
+}
+
+.canvas-actions {
+    margin-top: 16px;
+}

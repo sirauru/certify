@@ -252,3 +252,37 @@
     border-color: var(--color-accent);
     color: var(--color-text);
 }
+
+.link-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.form-error {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #f87171;
+}
+
+.secondary-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    height: 34px;
+    margin-top: auto;
+    background: transparent;
+    border: 1px solid var(--color-accent);
+    border-radius: 6px;
+    font-size: 0.85rem;
+    color: var(--color-accent);
+}
+
+.secondary-button:hover {
+    background-color: rgba(134, 217, 180, 0.1);
+}
+
+.secondary-button + .primary-button {
+    margin-top: 0;
+}

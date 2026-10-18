@@ -1,10 +1,12 @@
+import templates from "./templates";
+
 const MAX_SIGNERS = 3;
 
 const initialFormData = {
-    certificateType: "Award",
-    heading: "",
+    certificateType: templates[0].certificateType,
+    heading: templates[0].heading,
+    introText: "",
     recipientName: "",
-    certificateTitle: "",
     description: "",
     date: "",
     signers: [{ id: 1, name: "", role: "", signatureImage: "" }],
