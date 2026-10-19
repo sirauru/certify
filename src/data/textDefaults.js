@@ -18,11 +18,13 @@ const BASE_STYLES = {
     recipient: { fontSize: 42, bold: false, usesPrimary: true },
     description: { fontSize: 17, bold: false, usesPrimary: false },
     date: { fontSize: 15, bold: false, usesPrimary: false },
-    custom: { fontSize: 20, bold: false, usesPrimary: false }
+    custom: { fontSize: 20, bold: false, usesPrimary: false },
+    signername: { fontSize: 15, bold: true, usesPrimary: false },
+    signerrole: { fontSize: 13, bold: false, usesPrimary: false, color: "#475569" }
 };
 
 /*  
- * DOCU: Returns the starting text style of an element, which the toolbar shows until the user changes it.  
+ * DOCU: Returns an element's default text style for the toolbar.  
  * @param {string} variant - Text variant: heading, intro, recipient, title, description, or date  
  * @param {string} primaryColor - Current primary color, used by variants that follow it  
  * @returns {{fontFamily: string, fontSize: number, bold: boolean, color: string, align: string}} - Default style, with size in points  
@@ -35,7 +37,7 @@ function getTextDefaults(variant, primaryColor) {
         fontFamily: "",
         fontSize: base.fontSize,
         bold: base.bold,
-        color: base.usesPrimary ? primaryColor : "#111827",
+        color: base.color || (base.usesPrimary ? primaryColor : "#111827"),
         align: "center"
     };
 }

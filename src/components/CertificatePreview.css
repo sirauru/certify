@@ -1,0 +1,99 @@
+.preview-panel {
+    position: sticky;
+    top: 16px;
+    align-self: start;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) transparent;
+}
+
+.page-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    list-style: none;
+}
+
+.page-card {
+    padding: 8px;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.page-card--active {
+    border-color: var(--color-accent);
+}
+
+.page-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.page-card-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    background: none;
+    border: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.page-card-actions {
+    display: flex;
+    gap: 2px;
+}
+
+.page-icon {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    color: var(--color-muted);
+}
+
+.page-icon:hover:not(:disabled) {
+    background-color: var(--color-panel-light);
+    color: var(--color-text);
+}
+
+.page-icon:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.add-page-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    height: 38px;
+    margin-top: 14px;
+    background: transparent;
+    border: 1px dashed var(--color-border);
+    border-radius: 8px;
+    font-size: 0.85rem;
+    color: var(--color-muted);
+}
+
+.add-page-button:hover:not(:disabled) {
+    border-color: var(--color-accent);
+    color: var(--color-text);
+}
+
+.add-page-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

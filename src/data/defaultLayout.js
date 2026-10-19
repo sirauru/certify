@@ -1,3 +1,5 @@
+const BORDER_ID = "border";
+
 const SIGNER_X_BY_COUNT = {
     1: [8],
     2: [8, 66],
@@ -5,9 +7,9 @@ const SIGNER_X_BY_COUNT = {
 };
 
 /*  
- * DOCU: Builds the list of certificate elements with positions in percent of the certificate size.  
- * The date element is left out while the date field is empty.  
- * @param {object} formData - Current form values, used for the date and the signer list  
+ * DOCU: Builds certificate elements with positions relative to certificate size.  
+ * The date is left out while the date field is empty, and each signer becomes four elements: signature, line, name, and role.  
+ * @param {object} formData - Current form values, used for the date, the signer list, and the line color  
  * @returns {Array<object>} - Elements in layer order, each with id, type, label, x, y, and w  
  *  
  */
@@ -27,18 +29,57 @@ function getDefaultElements(formData) {
     const signerX = SIGNER_X_BY_COUNT[formData.signers.length] || SIGNER_X_BY_COUNT[3];
 
     formData.signers.forEach((signer, index) => {
-        elements.push({
-            id: `signer-${signer.id}`,
-            type: "signer",
-            signerId: signer.id,
-            label: `Signer ${index + 1}`,
-            x: signerX[index],
-            y: 74,
-            w: 26
-        });
+        const number = index + 1;
+        const x = signerX[index];
+
+        elements.push(
+            {
+                id: `signer-${signer.id}-signature`,
+                type: "signature",
+                signerId: signer.id,
+                label: `Signer ${number} Signature`,
+                x,
+                y: 74,
+                w: 26
+            },
+            {
+                id: `signer-${signer.id}-line`,
+                type: "shape",
+                shape: "line",
+                fill: formData.secondaryColor,
+                label: `Signer ${number} Line`,
+                x,
+                y: 83.2,
+                w: 26,
+                h: 0.3
+            },
+            {
+                id: `signer-${signer.id}-name`,
+                type: "text",
+                variant: "signername",
+                field: "signerName",
+                signerId: signer.id,
+                label: `Signer ${number} Name`,
+                x,
+                y: 83.8,
+                w: 26
+            },
+            {
+                id: `signer-${signer.id}-role`,
+                type: "text",
+                variant: "signerrole",
+                field: "signerRole",
+                signerId: signer.id,
+                label: `Signer ${number} Role`,
+                x,
+                y: 86.9,
+                w: 26
+            }
+        );
     });
 
     return elements;
 }
 
+export { BORDER_ID };
 export default getDefaultElements;

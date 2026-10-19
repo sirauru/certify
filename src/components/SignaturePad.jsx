@@ -22,7 +22,7 @@ function SignaturePad({ onSave, onClose }) {
     }, []);
 
     /*  
-     * DOCU: Converts a pointer position to canvas pixels, since the canvas is scaled by CSS.  
+     * DOCU: Converts pointer coordinates to pixels for the CSS-scaled canvas.  
      * @param {PointerEvent} event - Pointer event fired on the canvas  
      * @returns {{x: number, y: number}} - Position in canvas pixels  
      *  

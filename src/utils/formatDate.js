@@ -1,5 +1,5 @@
 /*  
- * DOCU: Converts the date input value to DD/MM/YYYY format.  
+ * DOCU: Formats a date input value as DD/MM/YYYY.  
  * @param {string} isoDate - Date in YYYY-MM-DD format, or an empty string  
  * @returns {string} - Date in DD/MM/YYYY format, or an empty string when no date is given  
  *  

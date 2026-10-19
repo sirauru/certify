@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import Logo from "./Logo";
+import AssetGraphic from "./AssetGraphic";
 import formatDate from "../utils/formatDate";
 import placeholders from "../data/placeholders";
 import { PT_PER_CQW } from "../data/textDefaults";
@@ -17,27 +18,31 @@ const ARROW_DIRECTIONS = {
 };
 
 /*  
- * DOCU: Returns the text an element should show, using the sample text when the field is empty.  
+ * DOCU: Returns element text or sample text when the field is empty.  
  * @param {string} field - formData key the element is bound to, or "intro" for the sentence picked by certificate type  
  * @param {object} formData - Current form values  
  * @param {object} template - Selected template, used for the heading when the heading field is empty  
+ * @param {object} element - Element being drawn, used to find its signer for signer name and role text  
  * @returns {string} - Text to display
  *  
  */
-function getText(field, formData, template) {
+function getText(field, formData, template, element) {
+    const signer = formData.signers.find((item) => item.id === element.signerId);
     const textByField = {
         heading: formData.heading || template.heading,
         intro: formData.introText || INTRO_BY_TYPE[formData.certificateType],
         recipientName: formData.recipientName || placeholders.recipientName,
         description: formData.description || placeholders.description,
-        date: formatDate(formData.date)
+        date: formatDate(formData.date),
+        signerName: (signer && signer.name) || placeholders.signerName,
+        signerRole: (signer && signer.role) || placeholders.signerRole
     };
 
     return textByField[field];
 }
 
 /*  
- * DOCU: Limits a value to a range. If the range is inverted, the minimum wins.  
+ * DOCU: Clamps a value to a range; the minimum wins when the range is inverted.  
  * @param {number} value - Value to limit  
  * @param {number} min - Lowest allowed value  
  * @param {number} max - Highest allowed value  
@@ -49,7 +54,7 @@ function clamp(value, min, max) {
 }
 
 /*  
- * DOCU: Turns the text formatting saved on an element into an inline style. Unset values keep the template look.  
+ * DOCU: Converts saved text formatting to inline style; unset values retain template styling.  
  * @param {object} element - Layout element that may hold fontFamily, fontSize (pt), bold, color, and align  
  * @returns {object} - Inline style object for the text  
  *  
@@ -94,7 +99,7 @@ function CertificateElement({ element, formData, template, isEditing, isSelected
     if (element.field === "custom") {
         shownText = element.text || "New text";
     } else if (element.type === "text") {
-        shownText = getText(element.field, formData, template);
+        shownText = getText(element.field, formData, template, element);
     }
 
     useEffect(() => {
@@ -127,7 +132,7 @@ function CertificateElement({ element, formData, template, isEditing, isSelected
     };
 
     /*  
-     * DOCU: Ends inline text editing and saves the typed text only when it differs from what was shown.  
+     * DOCU: Ends inline editing and saves text when it differs from the displayed value.  
      * @param {boolean} shouldSave - false to discard what was typed  
      * @param {boolean} returnFocus - true to move keyboard focus back to the element after a keyboard save or cancel  
      *  
@@ -186,11 +191,11 @@ function CertificateElement({ element, formData, template, isEditing, isSelected
         content = (
             <div className="cert-logo">
                 {formData.logo
-                    ? <img className="certificate-logo" src={formData.logo} alt="Company logo" />
+                    ? <img className="certificate-logo" src={formData.logo} alt="Company logo" draggable={false} />
                     : <Logo variant="dark" />}
             </div>
         );
-    } else if (element.type === "signer") {
+    } else if (element.type === "signature") {
         const signer = formData.signers.find((item) => item.id === element.signerId);
 
         if (!signer) {
@@ -198,22 +203,23 @@ function CertificateElement({ element, formData, template, isEditing, isSelected
         }
 
         content = (
-            <div className="cert-signer">
-                <div className="signature-slot">
-                    {signer.signatureImage && (
-                        <img
-                            className="signature-image"
-                            src={signer.signatureImage}
-                            alt={`Signature of ${signer.name || "signer"}`}
-                        />
-                    )}
-                </div>
-                <p className="signature-name">{signer.name || placeholders.signerName}</p>
-                <p className="signature-role">{signer.role || placeholders.signerRole}</p>
+            <div className="signature-slot">
+                {signer.signatureImage ? (
+                    <img
+                        className="signature-image"
+                        draggable={false}
+                        src={signer.signatureImage}
+                        alt={`Signature of ${signer.name || "signer"}`}
+                    />
+                ) : (
+                    isEditing && <span className="signature-placeholder editor-only">Signature</span>
+                )}
             </div>
         );
     } else if (element.type === "image") {
         content = <img className="custom-image" src={element.src} alt={element.label} />;
+    } else if (element.type === "asset") {
+        content = <AssetGraphic assetId={element.assetId} className="asset-graphic" />;
     } else if (element.type === "shape") {
         content = (
             <div

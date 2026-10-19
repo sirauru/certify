@@ -1,7 +1,9 @@
-import { ArrowLeft, Download, Link2, Mail } from "lucide-react";
+import { ArrowLeft, Download, Link2, Mail, Redo2, Undo2 } from "lucide-react";
+import { BORDER_ID } from "../data/defaultLayout";
 import CertificateView from "./CertificateView";
 import TextToolbar from "./TextToolbar";
 import AddElementBar from "./AddElementBar";
+import PageTabs from "./PageTabs";
 import "./CanvasEditor.css";
 
 function CanvasEditor({
@@ -20,21 +22,66 @@ function CanvasEditor({
     isCustomFull,
     isBorderVisible,
     onClose,
+    onUndo,
+    onRedo,
+    canUndo,
+    canRedo,
     onDownloadPdf,
     isExporting,
-    exportError
+    exportError,
+    pages,
+    activePageId,
+    maxPages,
+    onSelectPage,
+    onAddPage,
+    onDuplicatePage,
+    onDeletePage,
+    onDownloadAll
 }) {
     const selectedElement = elements.find((element) => element.id === selectedId);
+    const pageCount = pages.length;
 
     return (
         <section className="panel canvas-panel" aria-label="Canvas editor">
             <div className="canvas-header">
                 <h2 className="panel-title">Canvas Editor</h2>
-                <button type="button" className="link-button" onClick={onClose}>
-                    <ArrowLeft size={14} aria-hidden="true" />
-                    <span>Back to Form</span>
-                </button>
+                <div className="canvas-header-actions">
+                    <button
+                        type="button"
+                        className="toolbar-button"
+                        onClick={onUndo}
+                        disabled={!canUndo}
+                        aria-label="Undo (Ctrl+Z)"
+                        title="Undo (Ctrl+Z)"
+                    >
+                        <Undo2 size={14} aria-hidden="true" />
+                    </button>
+                    <button
+                        type="button"
+                        className="toolbar-button"
+                        onClick={onRedo}
+                        disabled={!canRedo}
+                        aria-label="Redo (Ctrl+Y)"
+                        title="Redo (Ctrl+Y)"
+                    >
+                        <Redo2 size={14} aria-hidden="true" />
+                    </button>
+                    <button type="button" className="link-button" onClick={onClose}>
+                        <ArrowLeft size={14} aria-hidden="true" />
+                        <span>Back to Form</span>
+                    </button>
+                </div>
             </div>
+
+            <PageTabs
+                pages={pages}
+                activePageId={activePageId}
+                maxPages={maxPages}
+                onSelectPage={onSelectPage}
+                onAddPage={onAddPage}
+                onDuplicatePage={onDuplicatePage}
+                onDeletePage={onDeletePage}
+            />
 
             <AddElementBar
                 onAddText={onAddText}
@@ -60,6 +107,7 @@ function CanvasEditor({
                 onUpdate={onUpdateElement}
                 onEditText={onEditText}
                 showBorder={isBorderVisible}
+                isBorderSelected={selectedId === BORDER_ID}
                 onDelete={onDeleteElement}
             />
 
@@ -71,7 +119,7 @@ function CanvasEditor({
                     disabled={isExporting}
                 >
                     <Download size={14} aria-hidden="true" />
-                    <span>{isExporting ? "Preparing PDF..." : "Download PDF"}</span>
+                    <span>{isExporting ? "Preparing PDF..." : pageCount > 1 ? "Download This Page" : "Download PDF"}</span>
                 </button>
                 <button type="button" className="link-button">
                     <Mail size={14} aria-hidden="true" />
@@ -81,6 +129,12 @@ function CanvasEditor({
                     <Link2 size={14} aria-hidden="true" />
                     <span>Share via Link</span>
                 </button>
+                {pageCount > 1 && (
+                    <button type="button" className="link-button" onClick={onDownloadAll} disabled={isExporting}>
+                        <Download size={14} aria-hidden="true" />
+                        <span>{isExporting ? "Preparing PDF..." : `Download All (${pageCount})`}</span>
+                    </button>
+                )}
             </div>
             {exportError && <p className="form-error" role="alert">{exportError}</p>}
         </section>

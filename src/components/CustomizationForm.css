@@ -286,3 +286,9 @@
 .secondary-button + .primary-button {
     margin-top: 0;
 }
+
+.editing-note {
+    margin: -8px 0 12px;
+    font-size: 0.8rem;
+    color: var(--color-accent);
+}

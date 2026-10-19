@@ -16,7 +16,10 @@ function CustomizationForm({
     onDownloadPdf,
     isExporting,
     exportError,
-    onEditLayout
+    onEditLayout,
+    pageNumber,
+    pageCount,
+    onDownloadAll
 }) {
     const handleSubmit = (event) => {
         event.preventDefault();
@@ -40,6 +43,9 @@ function CustomizationForm({
     return (
         <section className="panel form-panel" aria-label="Customization">
             <h2 className="panel-title">Customization</h2>
+            {pageCount > 1 && (
+                <p className="editing-note">Editing page {pageNumber} of {pageCount}</p>
+            )}
             <form className="certificate-form" onSubmit={handleSubmit}>
                 <div className="form-grid">
                     <div className="form-column">
@@ -176,7 +182,7 @@ function CustomizationForm({
                         disabled={isExporting}
                     >
                         <Download size={14} aria-hidden="true" />
-                        <span>{isExporting ? "Preparing PDF..." : "Download PDF"}</span>
+                        <span>{isExporting ? "Preparing PDF..." : pageCount > 1 ? "Download This Page" : "Download PDF"}</span>
                     </button>
                     <button type="button" className="link-button">
                         <Mail size={14} aria-hidden="true" />
@@ -186,6 +192,12 @@ function CustomizationForm({
                         <Link2 size={14} aria-hidden="true" />
                         <span>Share via Link</span>
                     </button>
+                    {pageCount > 1 && (
+                        <button type="button" className="link-button" onClick={onDownloadAll} disabled={isExporting}>
+                            <Download size={14} aria-hidden="true" />
+                            <span>{isExporting ? "Preparing PDF..." : `Download All (${pageCount})`}</span>
+                        </button>
+                    )}
                 </div>
                 {exportError && <p className="form-error" role="alert">{exportError}</p>}
             </form>

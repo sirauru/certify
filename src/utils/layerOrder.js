@@ -1,5 +1,5 @@
 /*  
- * DOCU: Sorts elements by a saved layer order. Elements missing from the saved order go on top, in their default order.  
+ * DOCU: Sorts elements by saved layer order; unlisted elements follow in default order.  
  * @param {Array<object>} elements - Elements in their default order, each with an id  
  * @param {string[]} layerOrder - Saved element ids from back to front, or an empty array for the default order  
  * @returns {Array<object>} - Elements from back to front, which is also the order they are drawn in  

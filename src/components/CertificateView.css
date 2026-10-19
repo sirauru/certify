@@ -69,6 +69,9 @@
     max-width: 100%;
     max-height: calc(8 * var(--u));
     object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
 }
 
 .cert-text--heading {
@@ -107,16 +110,17 @@
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
 }
 
-.signature-name {
-    padding-top: calc(0.4 * var(--u));
-    border-top: max(1px, calc(0.2 * var(--u))) solid var(--cert-secondary);
+.cert-text--signername {
     font-size: calc(1.8 * var(--u));
     font-weight: 600;
 }
 
-.signature-role {
+.cert-text--signerrole {
     font-size: calc(1.5 * var(--u));
     color: #475569;
 }
@@ -283,4 +287,33 @@
     content: "";
     position: absolute;
     inset: -1.4cqw 0;
+}
+
+.signature-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border: 1px dashed #94a3b8;
+    font-size: calc(1.3 * var(--u));
+    color: #94a3b8;
+}
+
+.frame-highlight {
+    position: absolute;
+    inset: 1.2cqw;
+    border: 1px dashed #2f9e75;
+    pointer-events: none;
+}
+
+.cert-element:has(.custom-shape--line) {
+    min-height: 1px;
+}
+
+.preview-frame--bare {
+    padding: 0;
+    background: none;
+    border-radius: 4px;
+    overflow: hidden;
 }

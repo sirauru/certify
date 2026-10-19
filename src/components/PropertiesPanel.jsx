@@ -1,4 +1,5 @@
 import { ChevronDown, ChevronUp, Eye, EyeOff, RotateCcw, Trash2 } from "lucide-react";
+import { BORDER_ID } from "../data/defaultLayout";
 import "./PropertiesPanel.css";
 
 const MIN_WIDTH = 5;
@@ -16,6 +17,7 @@ function PropertiesPanel({
     onToggleBorder,
     onResetLayout
 }) {
+    const isBorderSelected = selectedId === BORDER_ID;
     const selected = elements.find((element) => element.id === selectedId);
     const frontToBack = [...elements].reverse();
 
@@ -68,9 +70,30 @@ function PropertiesPanel({
 
     let controls = <p className="properties-hint">Click an element on the canvas or in the layer stack.</p>;
 
-    if (selected) {
+    if (isBorderSelected) {
+        controls = (
+            <>
+                <p className="selected-name">Border{isBorderVisible ? "" : " (removed)"}</p>
+                <p className="properties-hint">
+                    The frame comes from the template, and its color follows your Secondary color.
+                </p>
+                <button
+                    type="button"
+                    className="delete-button"
+                    onClick={() => onDeleteElement(BORDER_ID)}
+                    disabled={!isBorderVisible}
+                >
+                    <Trash2 size={14} aria-hidden="true" />
+                    <span>Remove Border</span>
+                </button>
+                <p className="properties-hint">Removed items stay in the Layer Stack. Click the eye to bring them back.</p>
+            </>
+        );
+    } else if (selected) {
         const hasHeight = selected.h !== undefined;
-        const hasScale = selected.type !== "image" && selected.type !== "shape";
+        const hasScale = !["image", "shape", "asset"].includes(selected.type);
+        const isBuiltIn = !selected.custom;
+        const isBuiltInAndHidden = isBuiltIn && Boolean(selected.hidden);
 
         const fields = [
             { key: "x", label: "X", value: selected.x, min: 0, max: 100 - selected.w, step: 0.5 },
@@ -126,8 +149,6 @@ function PropertiesPanel({
             );
         });
 
-        const isBuiltInAndHidden = !selected.custom && Boolean(selected.hidden);
-
         controls = (
             <>
                 <p className="selected-name">{selected.label}{selected.hidden ? " (hidden)" : ""}</p>
@@ -152,8 +173,13 @@ function PropertiesPanel({
                     disabled={isBuiltInAndHidden}
                 >
                     <Trash2 size={14} aria-hidden="true" />
-                    <span>{selected.custom ? "Delete Element" : "Hide Element"}</span>
+                    <span>{selected.custom ? "Delete Element" : "Remove Element"}</span>
                 </button>
+                {isBuiltIn && (
+                    <p className="properties-hint">
+                        Removed items stay in the Layer Stack. Click the eye to bring them back.
+                    </p>
+                )}
             </>
         );
     }
@@ -168,8 +194,15 @@ function PropertiesPanel({
             <h3 className="section-title properties-section">Layer Stack</h3>
             <ul className="layer-list">
                 {layerItems}
-                <li className={isBorderVisible ? "layer-border" : "layer-border layer-row--hidden"}>
-                    <span className="layer-border-name">Border</span>
+                <li className={isBorderVisible ? "layer-row" : "layer-row layer-row--hidden"}>
+                    <button
+                        type="button"
+                        className={isBorderSelected ? "layer-button layer-button--active" : "layer-button"}
+                        onClick={() => onSelect(BORDER_ID)}
+                        aria-pressed={isBorderSelected}
+                    >
+                        Border
+                    </button>
                     <button
                         type="button"
                         className="layer-icon"
@@ -184,7 +217,7 @@ function PropertiesPanel({
             </ul>
 
             <p className="properties-hint">
-                Drag to move, drag the side squares to resize, double-click text to edit it, press Delete to remove the selected element, or use the arrow keys (Shift moves faster).
+                Drag to move, drag the side squares to resize, double-click text to edit it, press Delete to remove the selected element, Ctrl+Z to undo, or use the arrow keys (Shift moves faster).
             </p>
             <button type="button" className="reset-button" onClick={onResetLayout}>
                 <RotateCcw size={14} aria-hidden="true" />

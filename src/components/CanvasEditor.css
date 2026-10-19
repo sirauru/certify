@@ -12,3 +12,9 @@
 .canvas-actions {
     margin-top: 16px;
 }
+
+.canvas-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}

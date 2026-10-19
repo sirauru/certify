@@ -1,0 +1,43 @@
+.asset-graphic {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+}
+
+.a-fill-p {
+    fill: var(--cert-primary);
+}
+
+.a-fill-s {
+    fill: var(--cert-secondary);
+}
+
+.a-fill-w {
+    fill: #ffffff;
+}
+
+.a-fill-shade {
+    fill: #000000;
+    fill-opacity: 0.25;
+}
+
+.a-stroke-p,
+.a-stroke-s,
+.a-stroke-w {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.a-stroke-p {
+    stroke: var(--cert-primary);
+}
+
+.a-stroke-s {
+    stroke: var(--cert-secondary);
+}
+
+.a-stroke-w {
+    stroke: #ffffff;
+}

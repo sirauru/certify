@@ -1,0 +1,11 @@
+.export-stage {
+    position: fixed;
+    top: 0;
+    left: -20000px;
+    width: 1123px;
+    pointer-events: none;
+}
+
+.export-slot {
+    width: 1123px;
+}

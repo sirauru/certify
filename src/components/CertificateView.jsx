@@ -12,7 +12,9 @@ function CertificateView({
     onUpdate,
     onEditText,
     onDelete,
-    showBorder = true
+    showBorder = true,
+    isBorderSelected = false,
+    bare = false
 }) {
     const certificateStyle = {
         "--cert-primary": formData.primaryColor,
@@ -41,7 +43,7 @@ function CertificateView({
     ));
 
     return (
-        <div className="preview-frame">
+        <div className={bare ? "preview-frame preview-frame--bare" : "preview-frame"}>
             <article
                 ref={certificateRef}
                 className="certificate"
@@ -50,6 +52,9 @@ function CertificateView({
                 onClick={handleBackgroundClick}
             >
                 {showBorder && <div className="certificate-frame" aria-hidden="true"></div>}
+                {showBorder && isBorderSelected && (
+                    <div className="frame-highlight editor-only" aria-hidden="true"></div>
+                )}
                 {elementNodes}
             </article>
         </div>
