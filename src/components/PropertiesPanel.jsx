@@ -91,7 +91,7 @@ function PropertiesPanel({
         );
     } else if (selected) {
         const hasHeight = selected.h !== undefined;
-        const hasScale = !["image", "shape", "asset"].includes(selected.type);
+        const hasScale = !["image", "shape", "asset", "qr"].includes(selected.type);
         const isBuiltIn = !selected.custom;
         const isBuiltInAndHidden = isBuiltIn && Boolean(selected.hidden);
 

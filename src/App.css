@@ -35,3 +35,10 @@
         grid-template-columns: 1fr;
     }
 }
+
+.auth-status {
+    margin-top: 48px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--color-heading);
+}

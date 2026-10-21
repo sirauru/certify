@@ -1,0 +1,26 @@
+.placeholder-page {
+    display: grid;
+    place-items: center;
+    padding: 60px 0;
+}
+
+.placeholder-panel {
+    width: min(480px, 100%);
+    text-align: center;
+}
+
+.placeholder-title {
+    margin-bottom: 8px;
+    font-size: 1.25rem;
+}
+
+.placeholder-text {
+    margin-bottom: 16px;
+    font-size: 0.9rem;
+    color: var(--color-muted);
+}
+
+.placeholder-link {
+    font-size: 0.9rem;
+    color: var(--color-accent);
+}

@@ -104,6 +104,7 @@ function CertificatePreview({
                         elements={getPageElements(page)}
                         isEditing={false}
                         showBorder={page.isBorderVisible}
+                        verifyCode={page.verifyCode}
                     />
                 </div>
             </li>

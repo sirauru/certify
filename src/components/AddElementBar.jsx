@@ -1,7 +1,7 @@
-import { Circle, Image as ImageIcon, Minus, Square, Type } from "lucide-react";
+import { Circle, Image as ImageIcon, Minus, QrCode as QrCodeIcon, Square, Type } from "lucide-react";
 import "./AddElementBar.css";
 
-function AddElementBar({ onAddText, onAddImage, onAddShape, isFull }) {
+function AddElementBar({ onAddText, onAddImage, onAddShape, onAddQr, hasQr, isFull }) {
     const handleFileChange = (event) => {
         const file = event.target.files[0];
 
@@ -45,6 +45,16 @@ function AddElementBar({ onAddText, onAddImage, onAddShape, isFull }) {
             <button type="button" className="add-button" onClick={() => onAddShape("line")} disabled={isFull}>
                 <Minus size={14} aria-hidden="true" />
                 <span>Line</span>
+            </button>
+            <button
+                type="button"
+                className="add-button"
+                onClick={onAddQr}
+                disabled={isFull || hasQr}
+                title={hasQr ? "This page already has a QR code" : undefined}
+            >
+                <QrCodeIcon size={14} aria-hidden="true" />
+                <span>QR Code</span>
             </button>
             {isFull && <span className="add-bar-hint">Element limit reached.</span>}
         </div>

@@ -3,23 +3,22 @@ import { PenLine, Trash2, Upload, X } from "lucide-react";
 import SignaturePad from "./SignaturePad";
 import placeholders from "../data/placeholders";
 
-function SignerFields({ signer, index, canRemove, onChange, onRemove }) {
+function SignerFields({ signer, index, canRemove, onChange, onUpload, onDraw, onRemove }) {
     const [isPadOpen, setIsPadOpen] = useState(false);
     const fieldId = `signer-${signer.id}`;
 
     const handleFileChange = (event) => {
         const file = event.target.files[0];
 
-        if (!file) {
-            return;
-        }
-
-        onChange(signer.id, "signatureImage", URL.createObjectURL(file));
         event.target.value = "";
+
+        if (file) {
+            onUpload(signer.id, file);
+        }
     };
 
     const handleSignatureSave = (dataUrl) => {
-        onChange(signer.id, "signatureImage", dataUrl);
+        onDraw(signer.id, dataUrl);
         setIsPadOpen(false);
     };
 

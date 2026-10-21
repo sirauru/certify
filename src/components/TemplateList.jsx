@@ -1,7 +1,16 @@
 import { Hexagon, LayoutGrid, Settings } from "lucide-react";
 import TemplateCard from "./TemplateCard";
 import AssetPanel from "./AssetPanel";
+import SettingsPanel from "./SettingsPanel";
 import "./TemplateList.css";
+
+const TITLES = { templates: "Templates", assets: "Assets", settings: "Settings" };
+
+const TOOLS = [
+    { tool: "templates", label: "Template gallery", Icon: LayoutGrid },
+    { tool: "assets", label: "Assets", Icon: Hexagon },
+    { tool: "settings", label: "Settings", Icon: Settings }
+];
 
 function TemplateList({
     templates,
@@ -15,59 +24,47 @@ function TemplateList({
     isAssetsFull,
     assetColors
 }) {
-    const isAssets = activeTool === "assets";
-    const title = isAssets ? "Assets" : "Templates";
+    const title = TITLES[activeTool];
 
     const cards = templates.map((template) => (
         <li key={template.id}>
             <TemplateCard
                 template={template}
                 isSelected={template.id === selectedId}
+                onSelect={onSelect}
                 onAddPage={onAddTemplatePage}
                 canAddPage={canAddPage}
-                onSelect={onSelect}
             />
         </li>
     ));
+
+    const railButtons = TOOLS.map(({ tool, label, Icon }) => (
+        <button
+            key={tool}
+            type="button"
+            className={activeTool === tool ? "rail-button rail-button--active" : "rail-button"}
+            aria-label={label}
+            aria-pressed={activeTool === tool}
+            onClick={() => onToolChange(tool)}
+        >
+            <Icon size={16} aria-hidden="true" />
+        </button>
+    ));
+
+    let body = <ul className="template-list">{cards}</ul>;
+
+    if (activeTool === "assets") {
+        body = <AssetPanel onAddAsset={onAddAsset} isFull={isAssetsFull} colors={assetColors} />;
+    } else if (activeTool === "settings") {
+        body = <SettingsPanel />;
+    }
 
     return (
         <aside className="panel template-panel" aria-label={title}>
             <h2 className="panel-title">{title}</h2>
             <div className="template-body">
-                <nav className="template-rail" aria-label="Sidebar tools">
-                    <button
-                        type="button"
-                        className={isAssets ? "rail-button" : "rail-button rail-button--active"}
-                        aria-label="Template gallery"
-                        aria-pressed={!isAssets}
-                        onClick={() => onToolChange("templates")}
-                    >
-                        <LayoutGrid size={16} aria-hidden="true" />
-                    </button>
-                    <button
-                        type="button"
-                        className={isAssets ? "rail-button rail-button--active" : "rail-button"}
-                        aria-label="Assets"
-                        aria-pressed={isAssets}
-                        onClick={() => onToolChange("assets")}
-                    >
-                        <Hexagon size={16} aria-hidden="true" />
-                    </button>
-                    <button
-                        type="button"
-                        className="rail-button"
-                        aria-label="Settings (coming soon)"
-                        title="Settings (coming soon)"
-                        disabled
-                    >
-                        <Settings size={16} aria-hidden="true" />
-                    </button>
-                </nav>
-                {isAssets ? (
-                    <AssetPanel onAddAsset={onAddAsset} isFull={isAssetsFull} colors={assetColors} />
-                ) : (
-                    <ul className="template-list">{cards}</ul>
-                )}
+                <nav className="template-rail" aria-label="Sidebar tools">{railButtons}</nav>
+                {body}
             </div>
         </aside>
     );

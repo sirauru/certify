@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import Logo from "./Logo";
 import AssetGraphic from "./AssetGraphic";
+import QrCode from "./QrCode";
+import getVerifyUrl from "../lib/verifyUrl";
+import useSettings from "../hooks/useSettings";
 import formatDate from "../utils/formatDate";
 import placeholders from "../data/placeholders";
 import { PT_PER_CQW } from "../data/textDefaults";
@@ -54,6 +57,17 @@ function clamp(value, min, max) {
 }
 
 /*  
+ * DOCU: Rounds a value to the nearest grid step.  
+ * @param {number} value - Position or edge in percent  
+ * @param {number} step - Grid step in percent; 0 turns snapping off  
+ * @returns {number} - Snapped value, or the value unchanged when step is 0  
+ *  
+ */
+function snapTo(value, step) {
+    return step ? Math.round(value / step) * step : value;
+}
+
+/*  
  * DOCU: Converts saved text formatting to inline style; unset values retain template styling.  
  * @param {object} element - Layout element that may hold fontFamily, fontSize (pt), bold, color, and align  
  * @returns {object} - Inline style object for the text  
@@ -85,12 +99,14 @@ function buildTextStyle(element) {
     return style;
 }
 
-function CertificateElement({ element, formData, template, isEditing, isSelected, onSelect, onUpdate, onEditText, onDelete }) {
+function CertificateElement({ element, formData, template, verifyCode, isEditing, isSelected, onSelect, onUpdate, onEditText, onDelete }) {
     const elementRef = useRef(null);
     const dragRef = useRef(null);
     const resizeRef = useRef(null);
     const textRef = useRef(null);
     const ignoreBlurRef = useRef(false);
+    const { settings } = useSettings();
+    const snap = settings.snap;
     const [isTextEditing, setIsTextEditing] = useState(false);
 
     const canEditText = element.type === "text" && element.field !== "date";
@@ -218,6 +234,8 @@ function CertificateElement({ element, formData, template, isEditing, isSelected
         );
     } else if (element.type === "image") {
         content = <img className="custom-image" src={element.src} alt={element.label} />;
+    } else if (element.type === "qr") {
+        content = <QrCode text={verifyCode ? getVerifyUrl(verifyCode) : ""} />;
     } else if (element.type === "asset") {
         content = <AssetGraphic assetId={element.assetId} className="asset-graphic" />;
     } else if (element.type === "shape") {
@@ -283,8 +301,8 @@ function CertificateElement({ element, formData, template, isEditing, isSelected
         const deltaY = ((event.clientY - drag.startY) / drag.canvasHeight) * 100;
 
         onUpdate(element.id, {
-            x: clamp(drag.originX + deltaX, 0, 100 - element.w),
-            y: clamp(drag.originY + deltaY, 0, 100 - drag.heightPercent)
+            x: clamp(snapTo(drag.originX + deltaX, snap), 0, 100 - element.w),
+            y: clamp(snapTo(drag.originY + deltaY, snap), 0, 100 - drag.heightPercent)
         });
     };
 
@@ -318,14 +336,16 @@ function CertificateElement({ element, formData, template, isEditing, isSelected
         const delta = ((event.clientX - resize.startX) / resize.canvasWidth) * 100;
 
         if (resize.side === "right") {
+            const edge = snapTo(resize.originX + resize.originW + delta, snap);
+
             onUpdate(element.id, {
-                w: clamp(resize.originW + delta, MIN_WIDTH, 100 - resize.originX)
+                w: clamp(edge - resize.originX, MIN_WIDTH, 100 - resize.originX)
             });
             return;
         }
 
         const rightEdge = resize.originX + resize.originW;
-        const newX = clamp(resize.originX + delta, 0, rightEdge - MIN_WIDTH);
+        const newX = clamp(snapTo(resize.originX + delta, snap), 0, rightEdge - MIN_WIDTH);
 
         onUpdate(element.id, { x: newX, w: rightEdge - newX });
     };

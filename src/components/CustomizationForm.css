@@ -292,3 +292,10 @@
     font-size: 0.8rem;
     color: var(--color-accent);
 }
+
+.form-notice {
+    text-align: center;
+    font-size: 0.8rem;
+    overflow-wrap: anywhere;
+    color: var(--color-accent);
+}

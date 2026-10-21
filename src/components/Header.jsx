@@ -1,18 +1,18 @@
-import { ChevronDown, User } from "lucide-react";
+import { Link } from "react-router";
 import Logo from "./Logo";
+import ProfileMenu from "./ProfileMenu";
 import "./Header.css";
 
 function Header() {
     return (
         <header className="header">
-            <Logo variant="light" />
-            <button type="button" className="profile-button">
-                <span className="profile-avatar">
-                    <User size={12} aria-hidden="true" />
-                </span>
-                <span>Profile</span>
-                <ChevronDown size={14} aria-hidden="true" />
-            </button>
+            <Link to="/" className="header-home" aria-label="Certify home">
+                <Logo variant="light" />
+            </Link>
+            <div className="header-right">
+                <div id="header-actions" className="header-actions"></div>
+                <ProfileMenu />
+            </div>
         </header>
     );
 }

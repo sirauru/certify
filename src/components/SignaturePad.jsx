@@ -1,6 +1,50 @@
 import { useEffect, useRef, useState } from "react";
 import "./SignaturePad.css";
 
+const CROP_PADDING_PX = 10;
+
+/*  
+ * DOCU: Exports the drawing as a cropped PNG with margin around the ink.  
+ * @param {HTMLCanvasElement} canvas - Signature canvas with a transparent background  
+ * @returns {string} - PNG data URL of the cropped drawing, or of the whole canvas when nothing is drawn  
+ *  
+ */
+function getCroppedDataUrl(canvas) {
+    const { width, height } = canvas;
+    const { data } = canvas.getContext("2d").getImageData(0, 0, width, height);
+    let minX = width;
+    let minY = height;
+    let maxX = -1;
+    let maxY = -1;
+
+    for (let y = 0; y < height; y += 1) {
+        for (let x = 0; x < width; x += 1) {
+            if (data[(y * width + x) * 4 + 3] > 0) {
+                minX = Math.min(minX, x);
+                minY = Math.min(minY, y);
+                maxX = Math.max(maxX, x);
+                maxY = Math.max(maxY, y);
+            }
+        }
+    }
+
+    if (maxX === -1) {
+        return canvas.toDataURL("image/png");
+    }
+
+    const left = Math.max(0, minX - CROP_PADDING_PX);
+    const top = Math.max(0, minY - CROP_PADDING_PX);
+    const right = Math.min(width, maxX + CROP_PADDING_PX);
+    const bottom = Math.min(height, maxY + CROP_PADDING_PX);
+    const cropped = document.createElement("canvas");
+
+    cropped.width = right - left;
+    cropped.height = bottom - top;
+    cropped.getContext("2d").drawImage(canvas, left, top, cropped.width, cropped.height, 0, 0, cropped.width, cropped.height);
+
+    return cropped.toDataURL("image/png");
+}
+
 function SignaturePad({ onSave, onClose }) {
     const dialogRef = useRef(null);
     const canvasRef = useRef(null);
@@ -71,7 +115,7 @@ function SignaturePad({ onSave, onClose }) {
     };
 
     const handleSave = () => {
-        onSave(canvasRef.current.toDataURL("image/png"));
+        onSave(getCroppedDataUrl(canvasRef.current));
     };
 
     return (

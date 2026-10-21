@@ -1,0 +1,105 @@
+.project-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.project-controls .project-name-input {
+    flex: 0 1 200px;
+    width: 200px;
+    min-width: 100px;
+    height: 30px;
+}
+
+.project-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    max-width: 200px;
+    font-size: 0.78rem;
+    color: var(--color-muted);
+    animation: status-fade 0.2s ease;
+}
+
+.project-status-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.status-icon {
+    flex: none;
+}
+
+.status-icon--spin {
+    animation: status-spin 0.9s linear infinite;
+}
+
+.project-status--saved .status-icon {
+    color: var(--color-accent);
+}
+
+.project-status--error {
+    color: #f87171;
+}
+
+.status-dot {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    background-color: #f5c451;
+    border-radius: 50%;
+}
+
+.project-save {
+    height: 30px;
+    padding: 0 16px;
+    background-color: var(--color-accent);
+    border: none;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-accent-dark);
+}
+
+.project-save:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+@keyframes status-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes status-fade {
+    from {
+        opacity: 0;
+        transform: translateY(2px);
+    }
+}
+
+@media (max-width: 800px) {
+    .project-status-text,
+    .project-status--guest {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-status {
+        animation: none;
+    }
+
+    .status-icon--spin {
+        animation-duration: 3s;
+    }
+}

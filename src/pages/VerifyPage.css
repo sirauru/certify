@@ -1,0 +1,33 @@
+.verify-page {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 32px 0 48px;
+}
+
+.verify-banner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.verify-icon {
+    flex: none;
+    color: var(--color-accent);
+}
+
+.verify-title {
+    font-size: 1.25rem;
+}
+
+.verify-meta {
+    font-size: 0.85rem;
+    color: var(--color-muted);
+}
+
+.verify-note {
+    margin-top: 16px;
+    font-size: 0.8rem;
+    text-align: center;
+    color: var(--color-heading);
+}

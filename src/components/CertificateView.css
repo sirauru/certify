@@ -317,3 +317,20 @@
     border-radius: 4px;
     overflow: hidden;
 }
+
+.qr-code {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+}
+
+.editor-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(to right, rgba(47, 158, 117, 0.25) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(47, 158, 117, 0.25) 1px, transparent 1px);
+    background-size: calc(var(--grid-step) * 1%) calc(var(--grid-step) * 1%);
+}

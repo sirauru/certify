@@ -1,4 +1,4 @@
-import { ArrowLeft, Download, Link2, Mail, Redo2, Undo2 } from "lucide-react";
+import { ArrowLeft, Download, Link2, Redo2, Undo2 } from "lucide-react";
 import { BORDER_ID } from "../data/defaultLayout";
 import CertificateView from "./CertificateView";
 import TextToolbar from "./TextToolbar";
@@ -36,7 +36,13 @@ function CanvasEditor({
     onAddPage,
     onDuplicatePage,
     onDeletePage,
-    onDownloadAll
+    onDownloadAll,
+    uploadError,
+    onShare,
+    shareMessage,
+    onAddQr,
+    hasQr,
+    verifyCode
 }) {
     const selectedElement = elements.find((element) => element.id === selectedId);
     const pageCount = pages.length;
@@ -87,6 +93,8 @@ function CanvasEditor({
                 onAddText={onAddText}
                 onAddImage={onAddImage}
                 onAddShape={onAddShape}
+                onAddQr={onAddQr}
+                hasQr={hasQr}
                 isFull={isCustomFull}
             />
 
@@ -109,6 +117,7 @@ function CanvasEditor({
                 showBorder={isBorderVisible}
                 isBorderSelected={selectedId === BORDER_ID}
                 onDelete={onDeleteElement}
+                verifyCode={verifyCode}
             />
 
             <div className="form-actions canvas-actions">
@@ -121,11 +130,7 @@ function CanvasEditor({
                     <Download size={14} aria-hidden="true" />
                     <span>{isExporting ? "Preparing PDF..." : pageCount > 1 ? "Download This Page" : "Download PDF"}</span>
                 </button>
-                <button type="button" className="link-button">
-                    <Mail size={14} aria-hidden="true" />
-                    <span>Email to Recipient</span>
-                </button>
-                <button type="button" className="link-button">
+                <button type="button" className="link-button" onClick={onShare}>
                     <Link2 size={14} aria-hidden="true" />
                     <span>Share via Link</span>
                 </button>
@@ -136,6 +141,8 @@ function CanvasEditor({
                     </button>
                 )}
             </div>
+            {shareMessage && <p className="form-notice" role="status">{shareMessage}</p>}
+            {uploadError && <p className="form-error" role="alert">{uploadError}</p>}
             {exportError && <p className="form-error" role="alert">{exportError}</p>}
         </section>
     );

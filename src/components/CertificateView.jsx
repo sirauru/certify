@@ -1,4 +1,5 @@
 import CertificateElement from "./CertificateElement";
+import useSettings from "../hooks/useSettings";
 import "./CertificateView.css";
 
 function CertificateView({
@@ -14,8 +15,10 @@ function CertificateView({
     onDelete,
     showBorder = true,
     isBorderSelected = false,
-    bare = false
+    bare = false,
+    verifyCode = ""
 }) {
+    const { settings } = useSettings();
     const certificateStyle = {
         "--cert-primary": formData.primaryColor,
         "--cert-secondary": formData.secondaryColor
@@ -39,6 +42,7 @@ function CertificateView({
             onEditText={onEditText}
             onDelete={onDelete}
             template={template}
+            verifyCode={verifyCode}
         />
     ));
 
@@ -54,6 +58,13 @@ function CertificateView({
                 {showBorder && <div className="certificate-frame" aria-hidden="true"></div>}
                 {showBorder && isBorderSelected && (
                     <div className="frame-highlight editor-only" aria-hidden="true"></div>
+                )}
+                {isEditing && settings.showGrid && (
+                    <div
+                        className="editor-grid editor-only"
+                        style={{ "--grid-step": settings.snap || 5 }}
+                        aria-hidden="true"
+                    ></div>
                 )}
                 {elementNodes}
             </article>

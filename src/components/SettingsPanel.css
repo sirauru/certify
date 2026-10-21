@@ -1,0 +1,38 @@
+.template-list.settings-list {
+    gap: 12px;
+    padding: 0 8px 0 12px;
+}
+
+.settings-group-title {
+    margin-top: 6px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-muted);
+}
+
+.settings-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.settings-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 0.8rem;
+}
+
+.settings-check input {
+    margin-top: 2px;
+    accent-color: var(--color-accent);
+}
+
+.settings-hint {
+    font-size: 0.72rem;
+    color: var(--color-muted);
+}
+
+.settings-list select {
+    color-scheme: dark;
+}

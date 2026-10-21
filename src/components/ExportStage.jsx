@@ -7,7 +7,7 @@ import "./ExportStage.css";
 
 /*  
  * DOCU: Renders export pages off-screen, creates and saves a PDF, then reports completion.  
- * @param {{pages: object[], fileName: string}} job - Pages to export and the file name  
+ * @param {{pages: object[], fileName: string, options: object}} job - Pages to export, file name, and PDF image options
  * @param {function(string): void} onDone - Called with "" on success or an error message on failure  
  *  
  */
@@ -24,7 +24,10 @@ function ExportStage({ job, onDone }) {
                     requestAnimationFrame(() => requestAnimationFrame(resolve));
                 });
 
-                const pdf = await buildCertificatesPdf(job.pages.map((page) => nodesRef.current[page.id]));
+                const pdf = await buildCertificatesPdf(
+                    job.pages.map((page) => nodesRef.current[page.id]),
+                    job.options
+                );
 
                 if (!isCancelled) {
                     pdf.save(job.fileName);
@@ -57,6 +60,7 @@ function ExportStage({ job, onDone }) {
                 }}
                 isEditing={false}
                 showBorder={page.isBorderVisible}
+                verifyCode={page.verifyCode}
             />
         </div>
     ));

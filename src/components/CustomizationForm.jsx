@@ -1,4 +1,4 @@
-import { Download, Link2, Mail, Move, Plus, Upload } from "lucide-react";
+import { Download, Link2, Move, Plus, Upload } from "lucide-react";
 import SignerFields from "./SignerFields";
 import placeholders from "../data/placeholders";
 import { CERTIFICATE_TYPES } from "../data/certificateTypes";
@@ -11,6 +11,11 @@ function CustomizationForm({
     onChange,
     onFileChange,
     onSignerChange,
+    onSignerUpload,
+    onSignerDraw,
+    onShare,
+    shareMessage,
+    uploadError,
     onAddSigner,
     onRemoveSigner,
     onDownloadPdf,
@@ -36,6 +41,8 @@ function CustomizationForm({
             index={index}
             canRemove={formData.signers.length > 1}
             onChange={onSignerChange}
+            onUpload={onSignerUpload}
+            onDraw={onSignerDraw}
             onRemove={onRemoveSigner}
         />
     ));
@@ -184,11 +191,7 @@ function CustomizationForm({
                         <Download size={14} aria-hidden="true" />
                         <span>{isExporting ? "Preparing PDF..." : pageCount > 1 ? "Download This Page" : "Download PDF"}</span>
                     </button>
-                    <button type="button" className="link-button">
-                        <Mail size={14} aria-hidden="true" />
-                        <span>Email to Recipient</span>
-                    </button>
-                    <button type="button" className="link-button">
+                    <button type="button" className="link-button" onClick={onShare}>
                         <Link2 size={14} aria-hidden="true" />
                         <span>Share via Link</span>
                     </button>
@@ -199,6 +202,8 @@ function CustomizationForm({
                         </button>
                     )}
                 </div>
+                {shareMessage && <p className="form-notice" role="status">{shareMessage}</p>}
+                {uploadError && <p className="form-error" role="alert">{uploadError}</p>}
                 {exportError && <p className="form-error" role="alert">{exportError}</p>}
             </form>
         </section>
