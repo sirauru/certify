@@ -4,7 +4,7 @@ import { BadgeCheck } from "lucide-react";
 import CertificateView from "../components/CertificateView";
 import PagePlaceholder from "../components/PagePlaceholder";
 import templates from "../data/templates";
-import { pageFromRow } from "../lib/projectData";
+import { pageFromRow, sanitizePublicPage } from "../lib/projectData";
 import { fetchCertificateByCode } from "../lib/verify";
 import getPageElements from "../utils/pageElements";
 import "./VerifyPage.css";
@@ -42,7 +42,7 @@ function VerifyPage() {
             return null;
         }
 
-        const page = pageFromRow(
+        const page = sanitizePublicPage(pageFromRow(
             {
                 id: code,
                 template_id: result.certificate.template_id,
@@ -50,7 +50,7 @@ function VerifyPage() {
                 data: result.certificate.data
             },
             0
-        );
+        ));
 
         return {
             page,

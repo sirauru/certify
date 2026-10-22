@@ -1,4 +1,5 @@
 import CertificateElement from "./CertificateElement";
+import TemplateDecor from "./TemplateDecor";
 import useSettings from "../hooks/useSettings";
 import "./CertificateView.css";
 
@@ -56,6 +57,7 @@ function CertificateView({
                 onClick={handleBackgroundClick}
             >
                 {showBorder && <div className="certificate-frame" aria-hidden="true"></div>}
+                <TemplateDecor templateId={template.id} />
                 {showBorder && isBorderSelected && (
                     <div className="frame-highlight editor-only" aria-hidden="true"></div>
                 )}

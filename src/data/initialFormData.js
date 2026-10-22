@@ -4,7 +4,7 @@ const MAX_SIGNERS = 3;
 
 const initialFormData = {
     certificateType: templates[0].certificateType,
-    heading: templates[0].heading,
+    heading: "",
     introText: "",
     recipientName: "",
     description: "",

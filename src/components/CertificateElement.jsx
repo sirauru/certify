@@ -37,7 +37,7 @@ function getText(field, formData, template, element) {
         heading: formData.heading || template.heading,
         intro: formData.introText || INTRO_BY_TYPE[formData.certificateType],
         recipientName: formData.recipientName || placeholders.recipientName,
-        description: formData.description || placeholders.description,
+        description: formData.description || template.description || placeholders.description,
         date: formatDate(formData.date),
         signerName: (signer && signer.name) || placeholders.signerName,
         signerRole: (signer && signer.role) || placeholders.signerRole
@@ -236,7 +236,7 @@ function CertificateElement({ element, formData, template, verifyCode, isEditing
             </div>
         );
     } else if (element.type === "image") {
-        content = <img className="custom-image" src={element.src} alt={element.label} />;
+        content = element.src ? <img className="custom-image" src={element.src} alt={element.label} /> : null;
     } else if (element.type === "qr") {
         content = <QrCode text={verifyCode ? getVerifyUrl(verifyCode) : ""} />;
     } else if (element.type === "asset") {

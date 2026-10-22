@@ -1,6 +1,3 @@
-import { toJpeg, toPng } from "html-to-image";
-import { jsPDF } from "jspdf";
-
 const PDF_WIDTH_MM = 297;
 const PDF_HEIGHT_MM = 210;
 const JPEG_QUALITY = 0.92;
@@ -18,12 +15,18 @@ async function buildCertificatesPdf(elements, { width = 2000, format = "png" } =
         throw new Error("Certificate preview not found.");
     }
 
+    const [{ toJpeg, toPng }, { jsPDF }] = await Promise.all([import("html-to-image"), import("jspdf")]);
     const isJpeg = format === "jpeg";
     const capture = isJpeg ? toJpeg : toPng;
     const pdf = new jsPDF({
         orientation: "landscape",
         unit: "mm",
         format: [PDF_WIDTH_MM, PDF_HEIGHT_MM]
+    });
+
+    await capture(elements[0], {
+        pixelRatio: 0.1,
+        filter: (node) => !(node.classList && node.classList.contains("editor-only"))
     });
 
     for (let index = 0; index < elements.length; index += 1) {

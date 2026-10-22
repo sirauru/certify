@@ -29,7 +29,7 @@ function createPage(id, template) {
         formData: {
             ...initialFormData,
             certificateType: template.certificateType,
-            heading: template.heading,
+            heading: "",
             primaryColor: template.primary,
             secondaryColor: template.accent,
             signers: initialFormData.signers.map((signer) => ({ ...signer }))

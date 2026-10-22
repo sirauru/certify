@@ -111,7 +111,7 @@ function CustomizationForm({
                                 id="description"
                                 name="description"
                                 className="form-control form-control--textarea"
-                                placeholder={placeholders.description}
+                                placeholder={template.description}
                                 value={formData.description}
                                 onChange={onChange}
                             ></textarea>

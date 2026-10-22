@@ -23,7 +23,7 @@ import { getVerifyCode } from "../lib/verify";
 import useSettings from "../hooks/useSettings";
 import useConfirm from "../hooks/useConfirm";
 import { getQualityWidth } from "../data/settings";
-import getVerifyUrl, { isLocalLink } from "../lib/verifyUrl";
+import getVerifyUrl from "../lib/verifyUrl";
 import PagePlaceholder from "../components/PagePlaceholder";
 
 const MAX_CUSTOM_ELEMENTS = 20;
@@ -161,7 +161,7 @@ function EditorPage() {
   };
 
   /*
-   * DOCU: Applies template defaults to the active page's type, heading, intro, and colors.
+   * DOCU: Applies template defaults to the active page's type, intro, and colors.
    * @param {string} templateId - Id of the clicked template
    *
    */
@@ -177,7 +177,6 @@ function EditorPage() {
       formData: {
         ...page.formData,
         certificateType: template.certificateType,
-        heading: template.heading,
         introText: "",
         primaryColor: template.primary,
         secondaryColor: template.accent,
@@ -844,13 +843,11 @@ function EditorPage() {
             return;
         }
 
-        const localNote = isLocalLink(link) ? " It only opens on this computer or network until the site is online." : "";
-
         try {
             await navigator.clipboard.writeText(link);
-            showMessage(`Link copied.${localNote}`);
+            showMessage("Link copied to clipboard.");
         } catch {
-            showMessage(`Copy this link: ${link}${localNote}`);
+            showMessage(`Copy this link: ${link}`);
         }
     };
 

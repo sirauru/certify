@@ -117,4 +117,32 @@ function replaceUrls(page, urlMap) {
     };
 }
 
-export { collectLocalUrls, getContentKey, pageFromRow, replaceUrls, serializePage };
+/*  
+ * DOCU: Makes a page loaded for public viewing safe: images must come from this project's storage, and layout fields must have the expected shape.  
+ * @param {object} page - Page rebuilt from a certificates row  
+ * @returns {object} - Page with other images removed and bad fields replaced by defaults  
+ *  
+ */
+function sanitizePublicPage(page) {
+    const base = String(import.meta.env.VITE_SUPABASE_URL || "").replace(/\/+$/, "");
+    const prefix = `${base}/storage/v1/object/public/certificate-assets/`;
+    const keep = (value) => (typeof value === "string" && value.startsWith(prefix) ? value : "");
+    const signers = Array.isArray(page.formData.signers) ? page.formData.signers : [];
+    const customElements = Array.isArray(page.customElements) ? page.customElements : [];
+
+    return {
+        ...page,
+        layoutOverrides: page.layoutOverrides && typeof page.layoutOverrides === "object" ? page.layoutOverrides : {},
+        layerOrder: Array.isArray(page.layerOrder) ? page.layerOrder : [],
+        formData: {
+            ...page.formData,
+            logo: keep(page.formData.logo),
+            signers: signers.map((signer) => ({ ...signer, signatureImage: keep(signer.signatureImage) }))
+        },
+        customElements: customElements.map((element) => (
+            element.type === "image" ? { ...element, src: keep(element.src) } : element
+        ))
+    };
+}
+
+export { collectLocalUrls, getContentKey, pageFromRow, replaceUrls, sanitizePublicPage, serializePage };

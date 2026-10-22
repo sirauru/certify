@@ -1,340 +1,577 @@
 .preview-frame {
-    padding: 12px;
-    background-color: #5d6e7e;
-    border-radius: 8px;
+  padding: 12px;
+  background-color: #5d6e7e;
+  border-radius: 8px;
 }
 
 .certificate {
-    position: relative;
-    container-type: inline-size;
-    aspect-ratio: 297 / 210;
-    overflow: hidden;
-    background-color: #ffffff;
-    color: #111827;
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 297 / 210;
+  overflow: hidden;
+  background-color: #ffffff;
+  color: #111827;
 }
 
 .certificate-frame {
-    position: absolute;
-    inset: 2.2cqw;
-    border: max(1px, 0.5cqw) solid var(--cert-secondary);
-    pointer-events: none;
+  position: absolute;
+  inset: 2.2cqw;
+  border: max(1px, 0.5cqw) solid var(--cert-secondary);
+  pointer-events: none;
 }
 
 .cert-element {
-    --u: calc(1cqw * var(--el-scale, 1));
-    position: absolute;
-    text-align: center;
-    line-height: 1.2;
-    overflow-wrap: anywhere;
+  --u: calc(1cqw * var(--el-scale, 1));
+  position: absolute;
+  text-align: center;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
 }
 
 .cert-element--editable {
-    cursor: grab;
-    touch-action: pan-x pan-y pinch-zoom;
-    user-select: none;
+  cursor: grab;
+  touch-action: pan-x pan-y pinch-zoom;
+  user-select: none;
 }
 
 .cert-element--editable.cert-element--selected {
-    touch-action: none;
+  touch-action: none;
 }
 
 .cert-element--editable:active {
-    cursor: grabbing;
+  cursor: grabbing;
 }
 
 .cert-element--editable:hover {
-    outline: 1px dashed #2f9e75;
-    outline-offset: 0.8cqw;
+  outline: 1px dashed #2f9e75;
+  outline-offset: 0.8cqw;
 }
 
 .cert-element--editable:focus-visible {
-    outline: 2px solid #2f9e75;
-    outline-offset: 0.8cqw;
+  outline: 2px solid #2f9e75;
+  outline-offset: 0.8cqw;
 }
 
 .selection-box {
-    position: absolute;
-    inset: -0.8cqw;
-    border: 1px solid #2f9e75;
-    box-shadow: 0 0 0 1px rgba(47, 158, 117, 0.25);
-    pointer-events: none;
+  position: absolute;
+  inset: -0.8cqw;
+  border: 1px solid #2f9e75;
+  box-shadow: 0 0 0 1px rgba(47, 158, 117, 0.25);
+  pointer-events: none;
 }
 
 .cert-logo {
-    display: flex;
-    justify-content: center;
+  display: flex;
+  justify-content: center;
 }
 
 .certificate .logo {
-    font-size: calc(3.2 * var(--u));
+  font-size: calc(3.2 * var(--u));
 }
 
 .certificate-logo {
-    max-width: 100%;
-    max-height: calc(8 * var(--u));
-    object-fit: contain;
-    pointer-events: none;
-    user-select: none;
-    -webkit-user-drag: none;
+  max-width: 100%;
+  max-height: calc(8 * var(--u));
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 .cert-text--heading {
-    font-size: calc(5.4 * var(--u));
-    font-weight: 700;
-    line-height: 1.1;
-    color: var(--cert-primary);
+  font-size: calc(5.4 * var(--u));
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--cert-primary);
 }
 
 .cert-text--intro {
-    font-size: calc(1.8 * var(--u));
+  font-size: calc(1.8 * var(--u));
 }
 
 .cert-text--recipient {
-    font-size: calc(5 * var(--u));
-    font-weight: 500;
-    color: var(--cert-primary);
+  font-size: calc(5 * var(--u));
+  font-weight: 500;
+  color: var(--cert-primary);
 }
 
 .cert-text--description {
-    font-size: calc(2 * var(--u));
+  font-size: calc(2 * var(--u));
 }
 
 .cert-text--date {
-    font-size: calc(1.8 * var(--u));
+  font-size: calc(1.8 * var(--u));
 }
 
 .signature-slot {
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    height: calc(6.5 * var(--u));
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: calc(6.5 * var(--u));
 }
 
 .signature-image {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-    pointer-events: none;
-    user-select: none;
-    -webkit-user-drag: none;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 .cert-text--signername {
-    font-size: calc(1.8 * var(--u));
-    font-weight: 600;
+  font-size: calc(1.8 * var(--u));
+  font-weight: 600;
 }
 
 .cert-text--signerrole {
-    font-size: calc(1.5 * var(--u));
-    color: #475569;
+  font-size: calc(1.5 * var(--u));
+  color: #475569;
 }
 
 .resize-handle {
-    position: absolute;
-    top: 50%;
-    width: max(10px, 1.6cqw);
-    height: max(10px, 1.6cqw);
-    background-color: #ffffff;
-    border: 1.5px solid #2f9e75;
-    border-radius: 2px;
-    transform: translate(-50%, -50%);
-    cursor: ew-resize;
-    touch-action: none;
+  position: absolute;
+  top: 50%;
+  width: max(10px, 1.6cqw);
+  height: max(10px, 1.6cqw);
+  background-color: #ffffff;
+  border: 1.5px solid #2f9e75;
+  border-radius: 2px;
+  transform: translate(-50%, -50%);
+  cursor: ew-resize;
+  touch-action: none;
 }
 
 .resize-handle--left {
-    left: -0.8cqw;
+  left: -0.8cqw;
 }
 
 .resize-handle--right {
-    left: calc(100% + 0.8cqw);
+  left: calc(100% + 0.8cqw);
 }
 
 .certificate[data-template="academic-excellence"],
 .certificate[data-template="outstanding-achievement"] {
-    background-color: #fdf9ee;
+  background-color: #fdf9ee;
 }
 
 .certificate[data-template="academic-excellence"] .certificate-frame::after,
-.certificate[data-template="outstanding-achievement"] .certificate-frame::after {
-    content: "";
-    position: absolute;
-    inset: -1.2cqw;
-    pointer-events: none;
-    background:
-        linear-gradient(var(--cert-primary), var(--cert-primary)) top left / 5cqw 0.5cqw no-repeat,
-        linear-gradient(var(--cert-primary), var(--cert-primary)) top left / 0.5cqw 5cqw no-repeat,
-        linear-gradient(var(--cert-primary), var(--cert-primary)) top right / 5cqw 0.5cqw no-repeat,
-        linear-gradient(var(--cert-primary), var(--cert-primary)) top right / 0.5cqw 5cqw no-repeat,
-        linear-gradient(var(--cert-primary), var(--cert-primary)) bottom left / 5cqw 0.5cqw no-repeat,
-        linear-gradient(var(--cert-primary), var(--cert-primary)) bottom left / 0.5cqw 5cqw no-repeat,
-        linear-gradient(var(--cert-primary), var(--cert-primary)) bottom right / 5cqw 0.5cqw no-repeat,
-        linear-gradient(var(--cert-primary), var(--cert-primary)) bottom right / 0.5cqw 5cqw no-repeat;
+.certificate[data-template="outstanding-achievement"]
+  .certificate-frame::after {
+  content: "";
+  position: absolute;
+  inset: -1.2cqw;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--cert-primary), var(--cert-primary)) top left / 5cqw
+      0.5cqw no-repeat,
+    linear-gradient(var(--cert-primary), var(--cert-primary)) top left / 0.5cqw
+      5cqw no-repeat,
+    linear-gradient(var(--cert-primary), var(--cert-primary)) top right / 5cqw
+      0.5cqw no-repeat,
+    linear-gradient(var(--cert-primary), var(--cert-primary)) top right / 0.5cqw
+      5cqw no-repeat,
+    linear-gradient(var(--cert-primary), var(--cert-primary)) bottom left / 5cqw
+      0.5cqw no-repeat,
+    linear-gradient(var(--cert-primary), var(--cert-primary)) bottom left /
+      0.5cqw 5cqw no-repeat,
+    linear-gradient(var(--cert-primary), var(--cert-primary)) bottom right /
+      5cqw 0.5cqw no-repeat,
+    linear-gradient(var(--cert-primary), var(--cert-primary)) bottom right /
+      0.5cqw 5cqw no-repeat;
 }
 
 .certificate[data-template="academic-excellence"] {
-    font-family: "Playfair Display", serif;
+  font-family: "Playfair Display", serif;
 }
 
 .certificate[data-template="academic-excellence"] .certificate-frame {
-    border: 1.1cqw double var(--cert-secondary);
+  border: 1.1cqw double var(--cert-secondary);
 }
 
 .certificate[data-template="academic-excellence"] .certificate-frame::before {
-    content: "";
-    position: absolute;
-    inset: 1.2cqw;
-    border: max(1px, 0.25cqw) solid var(--cert-secondary);
-    pointer-events: none;
+  content: "";
+  position: absolute;
+  inset: 1.2cqw;
+  border: max(1px, 0.25cqw) solid var(--cert-secondary);
+  pointer-events: none;
 }
 
 .certificate[data-template="course-completion"] {
-    font-family: "Poppins", sans-serif;
-    background:
-        linear-gradient(135deg, var(--cert-secondary) 0 9%, transparent 9%),
-        linear-gradient(-45deg, var(--cert-primary) 0 9%, transparent 9%),
-        #ffffff;
+  font-family: "Poppins", sans-serif;
+  background:
+    linear-gradient(135deg, var(--cert-secondary) 0 9%, transparent 9%),
+    linear-gradient(-45deg, var(--cert-primary) 0 9%, transparent 9%), #ffffff;
 }
 
 .certificate[data-template="course-completion"] .certificate-frame {
-    border: max(1px, 0.3cqw) solid var(--cert-secondary);
-    border-radius: 1.2cqw;
+  border: max(1px, 0.3cqw) solid var(--cert-secondary);
+  border-radius: 1.2cqw;
 }
 
 .certificate[data-template="employee-of-the-month"] {
-    font-family: "Cinzel", serif;
-    background-color: #fffef9;
+  font-family: "Cinzel", serif;
+  background-color: #fffef9;
 }
 
 .certificate[data-template="employee-of-the-month"] .cert-text--heading {
-    letter-spacing: 0.05em;
+  letter-spacing: 0.05em;
 }
 
 .certificate[data-template="employee-of-the-month"] .certificate-frame {
-    border: 1.8cqw solid transparent;
-    background:
-        linear-gradient(#fffef9, #fffef9) padding-box,
-        linear-gradient(135deg, var(--cert-secondary), #f6e7a8 50%, var(--cert-secondary)) border-box;
+  border: 1.8cqw solid transparent;
+  background:
+    linear-gradient(#fffef9, #fffef9) padding-box,
+    linear-gradient(
+        135deg,
+        var(--cert-secondary),
+        #f6e7a8 50%,
+        var(--cert-secondary)
+      )
+      border-box;
 }
 
 .certificate[data-template="employee-of-the-month"] .certificate-frame::before {
-    content: "";
-    position: absolute;
-    inset: 0.8cqw;
-    border: max(1px, 0.2cqw) solid var(--cert-secondary);
-    pointer-events: none;
+  content: "";
+  position: absolute;
+  inset: 0.8cqw;
+  border: max(1px, 0.2cqw) solid var(--cert-secondary);
+  pointer-events: none;
 }
 
 .certificate[data-template="workshop-participation"] {
-    font-family: "Poppins", sans-serif;
-    background:
-        radial-gradient(circle at 0% 0%, color-mix(in srgb, var(--cert-secondary) 55%, transparent) 0 22%, transparent 22.5%),
-        radial-gradient(circle at 100% 100%, color-mix(in srgb, var(--cert-primary) 35%, transparent) 0 26%, transparent 26.5%),
-        radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--cert-secondary) 25%, transparent) 0 12%, transparent 12.5%),
-        #ffffff;
+  font-family: "Poppins", sans-serif;
+  background:
+    radial-gradient(
+      circle at 0% 0%,
+      color-mix(in srgb, var(--cert-secondary) 55%, transparent) 0 22%,
+      transparent 22.5%
+    ),
+    radial-gradient(
+      circle at 100% 100%,
+      color-mix(in srgb, var(--cert-primary) 35%, transparent) 0 26%,
+      transparent 26.5%
+    ),
+    radial-gradient(
+      circle at 100% 0%,
+      color-mix(in srgb, var(--cert-secondary) 25%, transparent) 0 12%,
+      transparent 12.5%
+    ),
+    #ffffff;
 }
 
 .certificate[data-template="workshop-participation"] .certificate-frame {
-    border: none;
+  border: none;
 }
 
 .certificate[data-template="outstanding-achievement"] {
-    font-family: Georgia, "Times New Roman", serif;
+  font-family: Georgia, "Times New Roman", serif;
 }
 
 .certificate[data-template="outstanding-achievement"] .certificate-frame {
-    border: max(1px, 0.45cqw) solid var(--cert-secondary);
+  border: max(1px, 0.45cqw) solid var(--cert-secondary);
 }
 
-.certificate[data-template="outstanding-achievement"] .certificate-frame::before {
-    content: "";
-    position: absolute;
-    inset: 1.2cqw;
-    border: max(1px, 0.2cqw) solid var(--cert-secondary);
-    pointer-events: none;
+.certificate[data-template="outstanding-achievement"]
+  .certificate-frame::before {
+  content: "";
+  position: absolute;
+  inset: 1.2cqw;
+  border: max(1px, 0.2cqw) solid var(--cert-secondary);
+  pointer-events: none;
 }
 
 .cert-text {
-    white-space: pre-wrap;
+  white-space: pre-wrap;
 }
 
 .cert-text[contenteditable="true"] {
-    background-color: rgba(47, 158, 117, 0.08);
-    outline: 2px solid #2f9e75;
-    outline-offset: 0.6cqw;
-    cursor: text;
-    user-select: text;
-    -webkit-user-select: text;
+  background-color: rgba(47, 158, 117, 0.08);
+  outline: 2px solid #2f9e75;
+  outline-offset: 0.6cqw;
+  cursor: text;
+  user-select: text;
+  -webkit-user-select: text;
 }
 
 .cert-text--custom {
-    font-size: calc(2.4 * var(--u));
+  font-size: calc(2.4 * var(--u));
 }
 
 .custom-image {
-    display: block;
-    width: 100%;
-    height: auto;
-    pointer-events: none;
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
 }
 
 .custom-shape {
-    width: 100%;
-    height: 100%;
+  width: 100%;
+  height: 100%;
 }
 
 .custom-shape--ellipse {
-    border-radius: 50%;
+  border-radius: 50%;
 }
 
 .cert-element--line::before {
-    content: "";
-    position: absolute;
-    inset: -1.4cqw 0;
+  content: "";
+  position: absolute;
+  inset: -1.4cqw 0;
 }
 
 .signature-placeholder {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 100%;
-    border: 1px dashed #94a3b8;
-    font-size: calc(1.3 * var(--u));
-    color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border: 1px dashed #94a3b8;
+  font-size: calc(1.3 * var(--u));
+  color: #94a3b8;
 }
 
 .frame-highlight {
-    position: absolute;
-    inset: 1.2cqw;
-    border: 1px dashed #2f9e75;
-    pointer-events: none;
+  position: absolute;
+  inset: 1.2cqw;
+  border: 1px dashed #2f9e75;
+  pointer-events: none;
 }
 
 .cert-element:has(.custom-shape--line) {
-    min-height: 1px;
+  min-height: 1px;
 }
 
 .preview-frame--bare {
-    padding: 0;
-    background: none;
-    border-radius: 4px;
-    overflow: hidden;
+  padding: 0;
+  background: none;
+  border-radius: 4px;
+  overflow: hidden;
 }
 
 .qr-code {
-    display: block;
-    width: 100%;
-    height: auto;
-    pointer-events: none;
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
 }
 
 .editor-grid {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background-image:
-        linear-gradient(to right, rgba(47, 158, 117, 0.25) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(47, 158, 117, 0.25) 1px, transparent 1px);
-    background-size: calc(var(--grid-step) * 1%) calc(var(--grid-step) * 1%);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(47, 158, 117, 0.25) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(47, 158, 117, 0.25) 1px, transparent 1px);
+  background-size: calc(var(--grid-step) * 1%) calc(var(--grid-step) * 1%);
+}
+
+.template-decor {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Royal Diploma */
+.certificate[data-template="royal-diploma"] {
+  font-family: "Playfair Display", serif;
+  background: radial-gradient(ellipse at 50% 45%, #fffdf5 0%, #f4e9cd 100%);
+}
+
+.certificate[data-template="royal-diploma"] .certificate-frame {
+  border: 1cqw solid var(--cert-secondary);
+}
+
+.certificate[data-template="royal-diploma"] .certificate-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0.9cqw;
+  border: max(1px, 0.22cqw) solid var(--cert-primary);
+  pointer-events: none;
+}
+
+.certificate[data-template="royal-diploma"] .certificate-frame::after {
+  content: "";
+  position: absolute;
+  inset: 1.7cqw;
+  border: max(1px, 0.15cqw) solid var(--cert-secondary);
+  pointer-events: none;
+}
+
+.certificate[data-template="royal-diploma"] .cert-text--heading {
+  letter-spacing: 0.02em;
+}
+
+/* Corporate Merit */
+.certificate[data-template="corporate-merit"] {
+  font-family: "Poppins", sans-serif;
+  background:
+    linear-gradient(
+      115deg,
+      var(--cert-primary) 0 9%,
+      var(--cert-secondary) 9% 10.5%,
+      transparent 10.5%
+    ),
+    linear-gradient(
+      295deg,
+      var(--cert-primary) 0 9%,
+      var(--cert-secondary) 9% 10.5%,
+      transparent 10.5%
+    ),
+    #ffffff;
+}
+
+.certificate[data-template="corporate-merit"] .certificate-frame {
+  border: none;
+}
+
+/* Gold Luxury */
+.certificate[data-template="gold-luxury"] {
+  font-family: "Cinzel", serif;
+  color: #f5efe0;
+  background: radial-gradient(ellipse at 50% 38%, #2c303b 0%, #14161c 72%);
+}
+
+.certificate[data-template="gold-luxury"] .certificate-frame {
+  border: 0.7cqw solid;
+  border-image: linear-gradient(
+      135deg,
+      var(--cert-secondary),
+      #f6e7a8 45%,
+      var(--cert-secondary) 70%,
+      #8a6a1f
+    )
+    1;
+}
+
+.certificate[data-template="gold-luxury"] .certificate-frame::before {
+  content: "";
+  position: absolute;
+  inset: 1cqw;
+  border: max(1px, 0.15cqw) solid var(--cert-secondary);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.certificate[data-template="gold-luxury"] .cert-text--heading {
+  letter-spacing: 0.06em;
+}
+
+.certificate[data-template="gold-luxury"] .logo-text--dark {
+  color: #f5efe0;
+}
+
+.certificate[data-template="gold-luxury"] .cert-text--signerrole {
+  color: #b9b29c;
+}
+
+/* Tech Bootcamp */
+.certificate[data-template="tech-bootcamp"] {
+  font-family: "Poppins", sans-serif;
+  color: #dbeafe;
+  background:
+    linear-gradient(
+        color-mix(in srgb, var(--cert-secondary) 14%, transparent) 1px,
+        transparent 1px
+      )
+      0 0 / 3.4cqw 3.4cqw,
+    linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--cert-secondary) 14%, transparent) 1px,
+        transparent 1px
+      )
+      0 0 / 3.4cqw 3.4cqw,
+    radial-gradient(ellipse at 50% 30%, #12233f 0%, #0a1222 75%);
+}
+
+.certificate[data-template="tech-bootcamp"] .certificate-frame {
+  border: max(1px, 0.25cqw) solid
+    color-mix(in srgb, var(--cert-secondary) 45%, transparent);
+}
+
+.certificate[data-template="tech-bootcamp"] .certificate-frame::after {
+  content: "";
+  position: absolute;
+  inset: -0.9cqw;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--cert-secondary), var(--cert-secondary)) top left /
+      6cqw 0.6cqw no-repeat,
+    linear-gradient(var(--cert-secondary), var(--cert-secondary)) top left /
+      0.6cqw 6cqw no-repeat,
+    linear-gradient(var(--cert-secondary), var(--cert-secondary)) top right /
+      6cqw 0.6cqw no-repeat,
+    linear-gradient(var(--cert-secondary), var(--cert-secondary)) top right /
+      0.6cqw 6cqw no-repeat,
+    linear-gradient(var(--cert-secondary), var(--cert-secondary)) bottom left /
+      6cqw 0.6cqw no-repeat,
+    linear-gradient(var(--cert-secondary), var(--cert-secondary)) bottom left /
+      0.6cqw 6cqw no-repeat,
+    linear-gradient(var(--cert-secondary), var(--cert-secondary)) bottom right /
+      6cqw 0.6cqw no-repeat,
+    linear-gradient(var(--cert-secondary), var(--cert-secondary)) bottom right /
+      0.6cqw 6cqw no-repeat;
+}
+
+.certificate[data-template="tech-bootcamp"] .logo-text--dark {
+  color: #e0f2fe;
+}
+
+.certificate[data-template="tech-bootcamp"] .cert-text--signerrole {
+  color: #93a8c6;
+}
+
+/* Creative Wave */
+.certificate[data-template="creative-wave"] {
+  font-family: "Poppins", sans-serif;
+  background: #fffdfb;
+}
+
+.certificate[data-template="creative-wave"] .certificate-frame {
+  border: none;
+}
+
+/* Star Student */
+.certificate[data-template="star-student"] {
+  font-family: "Poppins", sans-serif;
+  background:
+    radial-gradient(
+      circle at 9% 30%,
+      var(--cert-secondary) 0 0.7cqw,
+      transparent 0.8cqw
+    ),
+    radial-gradient(circle at 5% 55%, #ef4444 0 0.6cqw, transparent 0.7cqw),
+    radial-gradient(
+      circle at 8% 72%,
+      var(--cert-primary) 0 0.5cqw,
+      transparent 0.6cqw
+    ),
+    radial-gradient(circle at 94% 28%, #22c55e 0 0.7cqw, transparent 0.8cqw),
+    radial-gradient(
+      circle at 91% 52%,
+      var(--cert-secondary) 0 0.6cqw,
+      transparent 0.7cqw
+    ),
+    radial-gradient(circle at 95% 70%, #ef4444 0 0.5cqw, transparent 0.6cqw),
+    radial-gradient(circle at 30% 5%, #22c55e 0 0.6cqw, transparent 0.7cqw),
+    radial-gradient(circle at 72% 6%, #ef4444 0 0.6cqw, transparent 0.7cqw),
+    radial-gradient(
+      circle at 20% 94%,
+      var(--cert-primary) 0 0.6cqw,
+      transparent 0.7cqw
+    ),
+    radial-gradient(
+      circle at 80% 95%,
+      var(--cert-secondary) 0 0.6cqw,
+      transparent 0.7cqw
+    ),
+    #fffaf0;
+}
+
+.certificate[data-template="star-student"] .certificate-frame {
+  border: 0.6cqw dashed var(--cert-primary);
+  border-radius: 3cqw;
 }
