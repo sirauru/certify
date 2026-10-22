@@ -1,0 +1,42 @@
+.breadcrumb {
+    margin-top: 16px;
+}
+
+.breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    list-style: none;
+    font-size: 0.85rem;
+    color: #475569;
+}
+
+.breadcrumb li {
+    min-width: 0;
+}
+
+.breadcrumb li + li::before {
+    content: "\203A";
+    margin: 0 8px;
+    color: #94a3b8;
+}
+
+.breadcrumb a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.breadcrumb [aria-current="page"] {
+    display: inline-block;
+    max-width: 40ch;
+    overflow: hidden;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: bottom;
+    color: var(--color-heading);
+}

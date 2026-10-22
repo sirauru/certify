@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router";
 import { Plus } from "lucide-react";
+import Breadcrumb from "../components/Breadcrumb";
 import ProjectCard from "../components/ProjectCard";
 import { deleteProject, duplicateProject, listProjects, renameProject } from "../lib/projects";
+import useConfirm from "../hooks/useConfirm";
 import "./CertificatesPage.css";
 
 const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" });
@@ -13,6 +15,7 @@ function CertificatesPage() {
     const [errorMessage, setErrorMessage] = useState("");
     const [renamingId, setRenamingId] = useState(null);
     const [busyId, setBusyId] = useState(null);
+    const confirm = useConfirm();
 
     const refresh = useCallback(async () => {
         try {
@@ -70,10 +73,14 @@ function CertificatesPage() {
         );
     };
 
-    const handleDelete = (project) => {
-        const confirmed = window.confirm(
-            `Delete "${project.name}" and its ${project.pageCount} page(s)? This can't be undone.`
-        );
+    const handleDelete = async (project) => {
+        const pageWord = project.pageCount === 1 ? "page" : "pages";
+        const confirmed = await confirm({
+            title: `Delete "${project.name}"?`,
+            message: `This removes the project and its ${project.pageCount} ${pageWord}. This can't be undone.`,
+            confirmLabel: "Delete project",
+            tone: "danger"
+        });
 
         if (confirmed) {
             runAction(project.id, () => deleteProject(project.id), "Couldn't delete the project. Please try again.");
@@ -101,9 +108,10 @@ function CertificatesPage() {
 
     return (
         <main className="certificates-page">
+            <Breadcrumb items={[{ label: "Home", to: "/" }, { label: "My certificates" }]} />
             <div className="certificates-header">
                 <h1 className="certificates-title">My Certificates</h1>
-                <Link className="new-project-link" to="/">
+                <Link className="new-project-link" to="/editor">
                     <Plus size={14} aria-hidden="true" />
                     <span>New certificate</span>
                 </Link>
@@ -112,7 +120,7 @@ function CertificatesPage() {
             {projects.length === 0 && !errorMessage ? (
                 <section className="panel certificates-empty">
                     <p>No saved certificates yet.</p>
-                    <Link className="placeholder-link" to="/">Create your first one</Link>
+                    <Link className="placeholder-link" to="/editor">Create your first one</Link>
                 </section>
             ) : (
                 <ul className="project-grid">{cards}</ul>

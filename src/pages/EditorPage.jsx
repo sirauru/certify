@@ -17,10 +17,13 @@ import uploadImage from "../lib/uploadImage";
 import useAuth from "../hooks/useAuth";
 import useProjectSync from "../hooks/useProjectSync";
 import ProjectBar from "../components/ProjectBar";
+import MobileViewTabs from "../components/MobileViewTabs";
+import Breadcrumb from "../components/Breadcrumb";
 import { getVerifyCode } from "../lib/verify";
 import useSettings from "../hooks/useSettings";
+import useConfirm from "../hooks/useConfirm";
 import { getQualityWidth } from "../data/settings";
-import getVerifyUrl from "../lib/verifyUrl";
+import getVerifyUrl, { isLocalLink } from "../lib/verifyUrl";
 import PagePlaceholder from "../components/PagePlaceholder";
 
 const MAX_CUSTOM_ELEMENTS = 20;
@@ -60,8 +63,10 @@ function EditorPage() {
   const [exportError, setExportError] = useState("");
   const [uploadError, setUploadError] = useState("");
   const [shareInfo, setShareInfo] = useState({ pageId: null, text: "" });
+  const [mobileView, setMobileView] = useState("primary");
   const { user, isLoading: isAuthLoading } = useAuth();
   const { settings } = useSettings();
+  const confirm = useConfirm();
   const { projectId: projectIdParam } = useParams();
   const [isEditing, setIsEditing] = useState(false);
   const [activeTool, setActiveTool] = useState("templates");
@@ -414,31 +419,49 @@ function EditorPage() {
     insertPage(duplicatePage(source, takePageId()), pageId);
   };
 
-  const handleDeletePage = (pageId) => {
-    if (
-      pages.length <= 1 ||
-      !window.confirm("Delete this page? This can't be undone.")
-    ) {
-      return;
-    }
+  /*  
+   * DOCU: Asks for confirmation, then deletes a page and selects its neighbor.  
+   * @param {number} pageId - Id of the page to delete  
+   *  
+   */
+  const handleDeletePage = async (pageId) => {
+      const index = pages.findIndex((page) => page.id === pageId);
 
-    const index = pages.findIndex((page) => page.id === pageId);
-    const remaining = pages.filter((page) => page.id !== pageId);
+      if (index === -1 || pages.length <= 1) {
+          return;
+      }
 
-    if (pageId === activePage.id) {
-      lastUpdateRef.current = { id: null, time: 0 };
-      setSelectedElementId(null);
-      setActivePageId(remaining[Math.min(index, remaining.length - 1)].id);
-    }
+      const remaining = pages.filter((page) => page.id !== pageId);
+      const neighborId = remaining[Math.min(index, remaining.length - 1)].id;
+      const wasActive = pageId === activePage.id;
 
-    setPages(remaining);
-    setHistories((previous) => {
-      const next = { ...previous };
+      const confirmed = await confirm({
+          title: "Delete this page?",
+          message: "This page and its changes will be removed. This can't be undone.",
+          confirmLabel: "Delete page",
+          tone: "danger"
+      });
 
-      delete next[pageId];
+      if (!confirmed) {
+          return;
+      }
 
-      return next;
-    });
+      if (wasActive) {
+          lastUpdateRef.current = { id: null, time: 0 };
+          setSelectedElementId(null);
+          setActivePageId(neighborId);
+      }
+
+      setPages((previous) => (
+          previous.length <= 1 ? previous : previous.filter((page) => page.id !== pageId)
+      ));
+      setHistories((previous) => {
+          const next = { ...previous };
+
+          delete next[pageId];
+
+          return next;
+      });
   };
 
   /*
@@ -733,9 +756,10 @@ function EditorPage() {
     addCustomElement(asset.id, asset.label, {
       type: "asset",
       assetId: asset.id,
-      ...asset.place,
-    });
-    setIsEditing(true);
+      ...asset.place
+  });
+  setMobileView("primary");
+  setIsEditing(true);
   };
 
   /*
@@ -820,19 +844,22 @@ function EditorPage() {
             return;
         }
 
+        const localNote = isLocalLink(link) ? " It only opens on this computer or network until the site is online." : "";
+
         try {
             await navigator.clipboard.writeText(link);
-            showMessage("Link copied to clipboard.");
+            showMessage(`Link copied.${localNote}`);
         } catch {
-            showMessage(`Copy this link: ${link}`);
+            showMessage(`Copy this link: ${link}${localNote}`);
         }
     };
 
     const shareMessage = shareInfo.pageId === activePage.id ? shareInfo.text : "";
 
-    const handleOpenEditor = () => {
-    setIsEditing(true);
-  };
+  const handleOpenEditor = () => {
+      setMobileView("primary");
+      setIsEditing(true);
+    };
 
   /*
    * DOCU: Activates a page and opens its canvas editor.
@@ -840,13 +867,15 @@ function EditorPage() {
    *
    */
   const handleEditPage = (pageId) => {
-    handleSelectPage(pageId);
-    setIsEditing(true);
+      handleSelectPage(pageId);
+      setMobileView("primary");
+      setIsEditing(true);
   };
 
   const handleCloseEditor = () => {
-    setIsEditing(false);
-    setSelectedElementId(null);
+      setMobileView("primary");
+      setIsEditing(false);
+      setSelectedElementId(null);
   };
 
   useEffect(() => {
@@ -922,12 +951,18 @@ function EditorPage() {
     );
   }
 
-  const workspaceClass = isEditing
-    ? "workspace workspace--editor"
-    : "workspace";
+  const workspaceClass = isEditing ? "workspace workspace--editor" : "workspace";
+  const breadcrumbItems = projectIdParam
+      ? [
+          { label: "Home", to: "/" },
+          { label: "My certificates", to: "/certificates" },
+          { label: projectSync.projectName.trim() || "Untitled certificate" }
+      ]
+      : [{ label: "Home", to: "/" }, { label: "Editor" }];
 
   return (
     <>
+      <Breadcrumb items={breadcrumbItems} />
       <ProjectBar
         user={user}
         projectName={projectSync.projectName}
@@ -941,7 +976,7 @@ function EditorPage() {
         <h1 className="visually-hidden">
           Generate Professional Certificates in Seconds
         </h1>
-        <div className={workspaceClass}>
+        <div className={workspaceClass} data-mobile-view={mobileView}>
           <TemplateList
             templates={templates}
             selectedId={activePage.templateId}
@@ -957,6 +992,7 @@ function EditorPage() {
               secondary: formData.secondaryColor,
             }}
           />
+          <MobileViewTabs isEditing={isEditing} value={mobileView} onChange={setMobileView} />
           {isEditing ? (
             <>
               <CanvasEditor
@@ -1035,7 +1071,10 @@ function EditorPage() {
                 pages={pages}
                 activePageId={activePage.id}
                 maxPages={MAX_PAGES}
-                onSelectPage={handleSelectPage}
+                onSelectPage={(pageId) => {
+                      handleSelectPage(pageId);
+                      setMobileView("primary");
+                }}
                 onDuplicatePage={handleDuplicatePage}
                 onDeletePage={handleDeletePage}
                 onMovePage={handleMovePage}

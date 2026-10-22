@@ -2,6 +2,7 @@ import { Route, Routes } from "react-router";
 import Header from "./components/Header";
 import ProtectedRoute from "./components/ProtectedRoute";
 import EditorPage from "./pages/EditorPage";
+import LandingPage from "./pages/LandingPage";
 import LoginPage from "./pages/LoginPage";
 import SignupPage from "./pages/SignupPage";
 import CertificatesPage from "./pages/CertificatesPage";
@@ -14,7 +15,8 @@ function App() {
         <div className="app">
             <Header />
             <Routes>
-                <Route path="/" element={<EditorPage />} />
+                <Route path="/" element={<LandingPage />} />
+                <Route path="/editor" element={<EditorPage />} />
                 <Route path="/project/:projectId" element={<EditorPage />} />
                 <Route path="/verify/:code" element={<VerifyPage />} />
                 <Route path="/login" element={<LoginPage />} />

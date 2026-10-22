@@ -7,7 +7,7 @@ function PagePlaceholder({ title, children }) {
             <section className="panel placeholder-panel">
                 <h1 className="placeholder-title">{title}</h1>
                 <p className="placeholder-text">{children}</p>
-                <Link className="placeholder-link" to="/">Back to editor</Link>
+                <Link className="placeholder-link" to="/editor">Back to editor</Link>
             </section>
         </main>
     );

@@ -22,12 +22,22 @@ function AuthProvider({ children }) {
     const value = {
         user: session ? session.user : null,
         isLoading,
-        signUp: (email, password, displayName) => supabase.auth.signUp({
+        signUp: (email, password, firstName, lastName) => supabase.auth.signUp({
             email,
             password,
-            options: { data: { display_name: displayName } }
+            options: {
+                data: {
+                    display_name: `${firstName} ${lastName}`.trim(),
+                    first_name: firstName,
+                    last_name: lastName
+                }
+            }
         }),
         signIn: (email, password) => supabase.auth.signInWithPassword({ email, password }),
+        signInWithGoogle: () => supabase.auth.signInWithOAuth({
+            provider: "google",
+            options: { redirectTo: `${window.location.origin}/login` }
+        }),
         signOut: () => supabase.auth.signOut()
     };
 

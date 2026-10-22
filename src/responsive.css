@@ -1,0 +1,334 @@
+.workspace > * {
+    min-width: 0;
+}
+
+.preview-panel {
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+}
+
+.project-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+}
+
+.profile-name {
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.template-toggle {
+    display: none;
+}
+
+/* Small laptops */
+@media (max-width: 1279px) {
+    .app {
+        padding-inline: clamp(16px, 5vw, 96px);
+    }
+}
+
+/* Tablets: templates become a strip, form and preview side by side */
+@media (max-width: 1099px) {
+    .workspace {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .workspace--editor {
+        grid-template-columns: minmax(0, 2fr) minmax(250px, 1fr);
+    }
+
+    .workspace > .template-panel {
+        grid-column: 1 / -1;
+    }
+
+    .template-panel {
+        padding-right: 16px;
+    }
+
+    .template-body {
+        flex: none;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .template-rail {
+        flex-direction: row;
+    }
+
+    ul.template-list {
+        position: static;
+        flex-direction: row;
+        padding: 0 0 8px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x proximity;
+    }
+
+    ul.template-list > li {
+        flex: 0 0 168px;
+        scroll-snap-align: start;
+    }
+
+    .template-list.asset-list,
+    .template-list.settings-list {
+        position: static;
+        flex-direction: column;
+        max-height: 320px;
+        padding: 0 8px 0 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .asset-grid {
+        grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    }
+}
+
+/* Portrait tablets and below: stacked editor, wrapped header */
+@media (max-width: 899px) {
+    .workspace--editor {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .header {
+        flex-wrap: wrap;
+        row-gap: 8px;
+        padding: 8px 12px;
+    }
+
+    .header-right {
+        display: contents;
+    }
+
+    .header-actions {
+        order: 3;
+        flex: 1 0 100%;
+    }
+
+    .header-actions:empty {
+        display: none;
+    }
+
+    .header .profile-menu,
+    .header .auth-links {
+        order: 2;
+        margin-left: auto;
+    }
+
+    .project-controls {
+        width: 100%;
+    }
+
+    .project-controls .project-name-input {
+        flex: 1 1 auto;
+        width: auto;
+    }
+
+    .project-status {
+        max-width: 40%;
+    }
+
+    .canvas-header {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .branding-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .branding-grid > .form-field:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Touch screens and narrow windows: bigger targets, 16px text so iPhones don't zoom */
+@media (pointer: coarse), (max-width: 899px) {
+    .form-control,
+    .auth-form .form-control,
+    .toolbar-select {
+        min-height: 44px;
+        font-size: 16px;
+    }
+
+    textarea.form-control {
+        min-height: 88px;
+    }
+
+    .primary-button,
+    .secondary-button,
+    .reset-button,
+    .delete-button,
+    .add-signer-button,
+    .upload-control,
+    .add-button,
+    .link-button,
+    .google-button,
+    .add-page-button,
+    .pad-button,
+    .confirm-cancel,
+    .confirm-button,
+    .project-cancel,
+    .new-project-link,
+    .color-control {
+        min-height: 44px;
+    }
+
+    .project-controls .project-name-input,
+    .project-save {
+        min-height: 40px;
+    }
+
+    .toolbar-button,
+    .toolbar-color,
+    .layer-icon,
+    .rail-button,
+    .signer-remove,
+    .field-toggle {
+        min-width: 40px;
+        min-height: 40px;
+    }
+
+    .field-control--password .form-control {
+        padding-right: 48px;
+    }
+
+    .page-icon {
+        min-width: 36px;
+        min-height: 36px;
+    }
+
+    .template-add {
+        width: 32px;
+        height: 32px;
+    }
+
+    .color-input {
+        width: 26px;
+        height: 26px;
+    }
+
+    .settings-check input {
+        width: 20px;
+        height: 20px;
+    }
+
+    .resize-handle {
+        width: 24px;
+        height: 24px;
+    }
+}
+
+/* Phones: one panel at a time */
+@media (max-width: 699px) {
+    .app {
+        padding: 12px 12px 32px;
+    }
+
+    .workspace {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        margin-top: 12px;
+    }
+
+    .workspace[data-mobile-view="primary"] .preview-panel,
+    .workspace[data-mobile-view="primary"] .properties-panel,
+    .workspace[data-mobile-view="secondary"] .form-panel,
+    .workspace[data-mobile-view="secondary"] .canvas-panel {
+        display: none;
+    }
+
+    .panel {
+        padding: 14px 12px;
+    }
+
+    .panel-title {
+        margin-bottom: 10px;
+    }
+
+    .form-panel {
+        min-height: 0;
+    }
+
+    .preview-panel {
+        position: static;
+        max-height: none;
+        overflow: visible;
+    }
+
+    .preview-frame:not(.preview-frame--bare) {
+        padding: 6px;
+    }
+
+    .auth-page {
+        padding: 24px 0;
+    }
+
+    .certificates-page {
+        padding: 0 0 32px;
+    }
+
+    .verify-page {
+        padding: 20px 0 32px;
+    }
+
+    .template-panel > .panel-title {
+        display: none;
+    }
+
+    .template-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+        min-height: 44px;
+        padding: 0;
+        background: none;
+        border: none;
+        font-size: 1rem;
+        font-weight: 600;
+        text-align: left;
+        color: var(--color-text);
+    }
+
+    .template-toggle svg {
+        flex: none;
+        transition: transform 0.15s;
+    }
+
+    .template-toggle[aria-expanded="true"] svg {
+        transform: rotate(180deg);
+    }
+
+    .template-panel--collapsed .template-body {
+        display: none;
+    }
+
+    .template-panel:not(.template-panel--collapsed) .template-toggle {
+        margin-bottom: 8px;
+    }
+}
+
+@media (max-width: 479px) {
+    .project-status-text {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .template-toggle svg {
+        transition: none;
+    }
+}

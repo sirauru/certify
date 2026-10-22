@@ -7,11 +7,13 @@ import "./ProfileMenu.css";
 /*  
  * DOCU: Returns the name shown in the profile menu.  
  * @param {object} user - Signed-in Supabase user  
- * @returns {string} - Display name from signup, or the part of the email before the @  
+ * @returns {string} - Name from signup or Google, or the part of the email before the @
  *  
  */
 function getDisplayName(user) {
-    return user.user_metadata?.display_name || user.email.split("@")[0];
+    const metadata = user.user_metadata || {};
+
+    return metadata.display_name || metadata.full_name || metadata.name || user.email.split("@")[0];
 }
 
 function ProfileMenu() {
@@ -80,7 +82,7 @@ function ProfileMenu() {
                 <span className="profile-avatar">
                     <User size={12} aria-hidden="true" />
                 </span>
-                <span>{getDisplayName(user)}</span>
+                <span className="profile-name">{getDisplayName(user)}</span>
                 <ChevronDown size={14} aria-hidden="true" />
             </button>
             {isOpen && (

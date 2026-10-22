@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { lockScroll, unlockScroll } from "../utils/scrollLock";
 import "./SignaturePad.css";
 
 const CROP_PADDING_PX = 10;
@@ -63,6 +64,9 @@ function SignaturePad({ onSave, onClose }) {
         context.lineCap = "round";
         context.lineJoin = "round";
         context.strokeStyle = "#111827";
+        lockScroll();
+
+        return unlockScroll;
     }, []);
 
     /*  

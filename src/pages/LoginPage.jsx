@@ -1,16 +1,38 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Navigate, useLocation } from "react-router";
 import AuthLayout from "../components/AuthLayout";
+import FormField from "../components/FormField";
+import GoogleButton from "../components/GoogleButton";
 import useAuth from "../hooks/useAuth";
+import useFormValidation from "../hooks/useFormValidation";
+import useGoogleSignIn from "../hooks/useGoogleSignIn";
+import useOAuthError from "../hooks/useOAuthError";
+import getAuthErrorMessage from "../lib/authErrors";
+import { clearDestination, peekDestination } from "../lib/authRedirect";
+import { validateCurrentPassword, validateEmail } from "../lib/validators";
+
+const INITIAL_VALUES = { email: "", password: "" };
+
+const validate = (values) => ({
+    email: validateEmail(values.email),
+    password: validateCurrentPassword(values.password)
+});
 
 function LoginPage() {
     const { user, signIn } = useAuth();
     const location = useLocation();
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
-    const [errorMessage, setErrorMessage] = useState("");
+    const form = useFormValidation(INITIAL_VALUES, validate);
+    const oauthError = useOAuthError();
+    const [formError, setFormError] = useState("");
     const [isSubmitting, setIsSubmitting] = useState(false);
-    const destination = location.state?.from?.pathname || "/";
+    const destination = location.state?.from?.pathname || peekDestination();
+    const google = useGoogleSignIn(destination);
+
+    useEffect(() => {
+        if (user) {
+            clearDestination();
+        }
+    }, [user]);
 
     if (user) {
         return <Navigate to={destination} replace />;
@@ -18,55 +40,74 @@ function LoginPage() {
 
     const handleSubmit = async (event) => {
         event.preventDefault();
-        setErrorMessage("");
+
+        if (isSubmitting) {
+            return;
+        }
+
+        setFormError("");
+
+        if (!form.validateAll(event.currentTarget)) {
+            return;
+        }
+
         setIsSubmitting(true);
 
-        const { error } = await signIn(email.trim(), password);
+        const { error } = await signIn(form.values.email.trim(), form.values.password);
 
         if (error) {
-            setErrorMessage(error.message);
+            setFormError(getAuthErrorMessage(error));
         }
 
         setIsSubmitting(false);
     };
 
+    const message = formError || google.error || oauthError;
+
     return (
         <AuthLayout
-            title="Log in"
-            footerText="No account yet?"
+            breadcrumb="Log in"
+            title="Welcome back"
+            subtitle="Log in to continue designing."
+            footerText="Don't have an account?"
             footerLink="/signup"
             footerLabel="Sign up"
         >
-            <form className="auth-form" onSubmit={handleSubmit}>
-                <div className="form-field">
-                    <label className="form-label" htmlFor="login-email">Email</label>
-                    <input
-                        id="login-email"
-                        className="form-control"
-                        type="email"
-                        autoComplete="email"
-                        required
-                        value={email}
-                        onChange={(event) => setEmail(event.target.value)}
-                    />
-                </div>
-                <div className="form-field">
-                    <label className="form-label" htmlFor="login-password">Password</label>
-                    <input
-                        id="login-password"
-                        className="form-control"
-                        type="password"
-                        autoComplete="current-password"
-                        required
-                        value={password}
-                        onChange={(event) => setPassword(event.target.value)}
-                    />
-                </div>
-                {errorMessage && <p className="form-error" role="alert">{errorMessage}</p>}
+            <form className="auth-form" onSubmit={handleSubmit} noValidate>
+                <FormField
+                    id="login-email"
+                    name="email"
+                    label="Email"
+                    type="email"
+                    autoComplete="email"
+                    inputMode="email"
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    required
+                    value={form.values.email}
+                    error={form.errors.email}
+                    onChange={form.handleChange}
+                    onBlur={form.handleBlur}
+                />
+                <FormField
+                    id="login-password"
+                    name="password"
+                    label="Password"
+                    type="password"
+                    autoComplete="current-password"
+                    required
+                    value={form.values.password}
+                    error={form.errors.password}
+                    onChange={form.handleChange}
+                    onBlur={form.handleBlur}
+                />
+                {message && <p className="form-error" role="alert">{message}</p>}
                 <button type="submit" className="primary-button" disabled={isSubmitting}>
                     {isSubmitting ? "Logging in..." : "Log in"}
                 </button>
             </form>
+            <div className="auth-divider"><span>Or log in with</span></div>
+            <GoogleButton label="Continue with Google" isLoading={google.isLoading} onClick={google.start} />
         </AuthLayout>
     );
 }

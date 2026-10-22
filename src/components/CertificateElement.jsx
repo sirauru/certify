@@ -12,6 +12,8 @@ import { INTRO_BY_TYPE } from "../data/certificateTypes";
 const KEY_STEP = 1;
 const KEY_STEP_LARGE = 5;
 const MIN_WIDTH = 5;
+const TAP_SLOP_PX = 6;
+const DOUBLE_TAP_MS = 350;
 
 const ARROW_DIRECTIONS = {
     ArrowLeft: [-1, 0],
@@ -105,6 +107,7 @@ function CertificateElement({ element, formData, template, verifyCode, isEditing
     const resizeRef = useRef(null);
     const textRef = useRef(null);
     const ignoreBlurRef = useRef(false);
+    const lastTapRef = useRef(0);
     const { settings } = useSettings();
     const snap = settings.snap;
     const [isTextEditing, setIsTextEditing] = useState(false);
@@ -283,7 +286,8 @@ function CertificateElement({ element, formData, template, verifyCode, isEditing
             originY: element.y,
             canvasWidth: canvasRect.width,
             canvasHeight: canvasRect.height,
-            heightPercent: (node.offsetHeight / canvasRect.height) * 100
+            heightPercent: (node.offsetHeight / canvasRect.height) * 100,
+            moved: false
         };
 
         node.setPointerCapture(event.pointerId);
@@ -297,6 +301,10 @@ function CertificateElement({ element, formData, template, verifyCode, isEditing
             return;
         }
 
+        if (Math.abs(event.clientX - drag.startX) > TAP_SLOP_PX || Math.abs(event.clientY - drag.startY) > TAP_SLOP_PX) {
+            drag.moved = true;
+        }
+
         const deltaX = ((event.clientX - drag.startX) / drag.canvasWidth) * 100;
         const deltaY = ((event.clientY - drag.startY) / drag.canvasHeight) * 100;
 
@@ -306,8 +314,28 @@ function CertificateElement({ element, formData, template, verifyCode, isEditing
         });
     };
 
-    const handlePointerEnd = () => {
+    /*  
+     * DOCU: Ends a drag; two quick touch taps on editable text start editing.  
+     * @param {PointerEvent} event - pointerup or pointercancel  
+     *  
+     */
+    const handlePointerEnd = (event) => {
+        const drag = dragRef.current;
+
         dragRef.current = null;
+
+        if (event.type !== "pointerup" || event.pointerType !== "touch" || !canEditText || !drag || drag.moved) {
+            return;
+        }
+
+        const now = Date.now();
+
+        if (now - lastTapRef.current < DOUBLE_TAP_MS) {
+            lastTapRef.current = 0;
+            startTextEditing();
+        } else {
+            lastTapRef.current = now;
+        }
     };
 
     const startResize = (side) => (event) => {
@@ -407,6 +435,13 @@ function CertificateElement({ element, formData, template, verifyCode, isEditing
         });
     };
 
+    const editableClass = [
+        "cert-element",
+        "cert-element--editable",
+        element.shape === "line" ? "cert-element--line" : "",
+        isSelected ? "cert-element--selected" : ""
+    ].filter(Boolean).join(" ");
+
     const ariaLabel = canEditText
         ? `${element.label}. Drag or use arrow keys to move. Press Enter to edit the text. Press Delete to remove it.`
         : `${element.label}. Drag or use arrow keys to move. Press Delete to remove it.`;
@@ -414,7 +449,7 @@ function CertificateElement({ element, formData, template, verifyCode, isEditing
     return (
         <div
             ref={elementRef}
-            className={element.shape === "line" ? "cert-element cert-element--editable cert-element--line" : "cert-element cert-element--editable"}
+            className={editableClass}
             style={style}
             role="button"
             tabIndex={0}

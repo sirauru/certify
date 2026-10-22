@@ -11,4 +11,19 @@ function getVerifyUrl(code) {
     return `${base}/verify/${code}`;
 }
 
+/*  
+ * DOCU: Checks whether a link points at this computer or a home network, where other people can't open it.  
+ * @param {string} url - Full link  
+ * @returns {boolean} - True for localhost and private network addresses  
+ *  
+ */
+function isLocalLink(url) {
+    try {
+        return /^(localhost$|127\.|10\.|192\.168\.)/.test(new URL(url).hostname);
+    } catch {
+        return false;
+    }
+}
+
+export { isLocalLink };
 export default getVerifyUrl;

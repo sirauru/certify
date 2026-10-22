@@ -1,4 +1,5 @@
-import { Hexagon, LayoutGrid, Settings } from "lucide-react";
+import { useState } from "react";
+import { ChevronDown, Hexagon, LayoutGrid, Settings } from "lucide-react";
 import TemplateCard from "./TemplateCard";
 import AssetPanel from "./AssetPanel";
 import SettingsPanel from "./SettingsPanel";
@@ -24,14 +25,27 @@ function TemplateList({
     isAssetsFull,
     assetColors
 }) {
+    const [isOpen, setIsOpen] = useState(false);
     const title = TITLES[activeTool];
+    const selected = templates.find((template) => template.id === selectedId);
+    const toggleLabel = activeTool === "templates" && selected ? `${title} · ${selected.name}` : title;
+
+    const handleSelect = (templateId) => {
+        onSelect(templateId);
+        setIsOpen(false);
+    };
+
+    const handleAddAsset = (assetId) => {
+        onAddAsset(assetId);
+        setIsOpen(false);
+    };
 
     const cards = templates.map((template) => (
         <li key={template.id}>
             <TemplateCard
                 template={template}
                 isSelected={template.id === selectedId}
-                onSelect={onSelect}
+                onSelect={handleSelect}
                 onAddPage={onAddTemplatePage}
                 canAddPage={canAddPage}
             />
@@ -54,15 +68,25 @@ function TemplateList({
     let body = <ul className="template-list">{cards}</ul>;
 
     if (activeTool === "assets") {
-        body = <AssetPanel onAddAsset={onAddAsset} isFull={isAssetsFull} colors={assetColors} />;
+        body = <AssetPanel onAddAsset={handleAddAsset} isFull={isAssetsFull} colors={assetColors} />;
     } else if (activeTool === "settings") {
         body = <SettingsPanel />;
     }
 
     return (
-        <aside className="panel template-panel" aria-label={title}>
+        <aside className={isOpen ? "panel template-panel" : "panel template-panel template-panel--collapsed"} aria-label={title}>
             <h2 className="panel-title">{title}</h2>
-            <div className="template-body">
+            <button
+                type="button"
+                className="template-toggle"
+                aria-expanded={isOpen}
+                aria-controls="template-body"
+                onClick={() => setIsOpen((previous) => !previous)}
+            >
+                <span>{toggleLabel}</span>
+                <ChevronDown size={18} aria-hidden="true" />
+            </button>
+            <div id="template-body" className="template-body">
                 <nav className="template-rail" aria-label="Sidebar tools">{railButtons}</nav>
                 {body}
             </div>
