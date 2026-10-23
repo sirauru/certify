@@ -1,6 +1,5 @@
 import { Download, Link2, Move, Plus, Upload } from "lucide-react";
 import SignerFields from "./SignerFields";
-import placeholders from "../data/placeholders";
 import { CERTIFICATE_TYPES } from "../data/certificateTypes";
 import { MAX_SIGNERS } from "../data/initialFormData";
 import "./CustomizationForm.css";

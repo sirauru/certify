@@ -1,3 +1,4 @@
+import paintSvg from "../utils/paintSvg";
 import "./AssetGraphic.css";
 
 /*  
@@ -201,7 +202,7 @@ const GRAPHICS = {
     }
 };
 
-function AssetGraphic({ assetId, className }) {
+function AssetGraphic({ assetId, className, colors }) {
     const graphic = GRAPHICS[assetId];
 
     if (!graphic) {
@@ -216,7 +217,7 @@ function AssetGraphic({ assetId, className }) {
             aria-hidden="true"
             focusable="false"
         >
-            {graphic.body}
+            {colors ? paintSvg(graphic.body, colors) : graphic.body}
         </svg>
     );
 }

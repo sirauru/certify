@@ -8,7 +8,7 @@ import applyLayerOrder from "./layerOrder";
  *  
  */
 function getPageElements(page) {
-    const builtIn = getDefaultElements(page.formData).map((element) => (
+    const builtIn = getDefaultElements(page.formData, page.templateId).map((element) => (
         page.layoutOverrides[element.id] ? { ...element, ...page.layoutOverrides[element.id] } : element
     ));
 

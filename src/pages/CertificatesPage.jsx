@@ -5,11 +5,17 @@ import Breadcrumb from "../components/Breadcrumb";
 import ProjectCard from "../components/ProjectCard";
 import { deleteProject, duplicateProject, listProjects, renameProject } from "../lib/projects";
 import useConfirm from "../hooks/useConfirm";
+import usePageMeta from "../hooks/usePageMeta";
 import "./CertificatesPage.css";
 
 const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" });
 
 function CertificatesPage() {
+    usePageMeta({
+        title: "My certificates | Certify",
+        description: "Your saved certificates.",
+        noindex: true
+    });
     const [projects, setProjects] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
     const [errorMessage, setErrorMessage] = useState("");
@@ -28,8 +34,32 @@ function CertificatesPage() {
     }, []);
 
     useEffect(() => {
-        refresh().finally(() => setIsLoading(false));
-    }, [refresh]);
+        let isCancelled = false;
+
+        listProjects()
+            .then((list) => {
+                if (!isCancelled) {
+                    setProjects(list);
+                    setErrorMessage("");
+                }
+            })
+            .catch((error) => {
+                console.error(error);
+
+                if (!isCancelled) {
+                    setErrorMessage("Couldn't load your certificates. Please try again.");
+                }
+            })
+            .finally(() => {
+                if (!isCancelled) {
+                    setIsLoading(false);
+                }
+            });
+
+        return () => {
+            isCancelled = true;
+        };
+    }, []);
 
     /*  
      * DOCU: Runs a project action with a busy state, then reloads the list. Shows the message on failure.  

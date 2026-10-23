@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Logo from "./Logo";
 import AssetGraphic from "./AssetGraphic";
+import DecorGraphic from "./DecorGraphic";
 import QrCode from "./QrCode";
 import getVerifyUrl from "../lib/verifyUrl";
 import useSettings from "../hooks/useSettings";
@@ -109,6 +110,7 @@ function CertificateElement({ element, formData, template, verifyCode, isEditing
     const ignoreBlurRef = useRef(false);
     const lastTapRef = useRef(0);
     const { settings } = useSettings();
+    const paintColors = { primary: formData.primaryColor, secondary: formData.secondaryColor };
     const snap = settings.snap;
     const [isTextEditing, setIsTextEditing] = useState(false);
 
@@ -141,7 +143,8 @@ function CertificateElement({ element, formData, template, verifyCode, isEditing
         top: `${element.y}%`,
         width: `${element.w}%`,
         height: element.h === undefined ? undefined : `${element.h}%`,
-        "--el-scale": element.scale ?? 1
+        "--el-scale": element.scale ?? 1,
+            "--el-opacity": element.opacity ?? 1
     };
 
     const startTextEditing = () => {
@@ -204,14 +207,14 @@ function CertificateElement({ element, formData, template, verifyCode, isEditing
         }
     };
 
-    let content = null;
+    let content;
 
     if (element.type === "logo") {
         content = (
             <div className="cert-logo">
                 {formData.logo
                     ? <img className="certificate-logo" src={formData.logo} alt="Company logo" draggable={false} />
-                    : <Logo variant="dark" />}
+                    : <Logo variant="dark" accent={formData.secondaryColor} />}
             </div>
         );
     } else if (element.type === "signature") {
@@ -239,8 +242,18 @@ function CertificateElement({ element, formData, template, verifyCode, isEditing
         content = element.src ? <img className="custom-image" src={element.src} alt={element.label} /> : null;
     } else if (element.type === "qr") {
         content = <QrCode text={verifyCode ? getVerifyUrl(verifyCode) : ""} />;
+    } else if (element.type === "decor") {
+        content = (
+            <DecorGraphic
+                kind={element.kind}
+                tone={element.tone}
+                flipX={element.flipX}
+                flipY={element.flipY}
+                colors={paintColors}
+            />
+        );
     } else if (element.type === "asset") {
-        content = <AssetGraphic assetId={element.assetId} className="asset-graphic" />;
+        content = <AssetGraphic assetId={element.assetId} className="asset-graphic" colors={paintColors} />;
     } else if (element.type === "shape") {
         content = (
             <div
@@ -338,7 +351,7 @@ function CertificateElement({ element, formData, template, verifyCode, isEditing
         }
     };
 
-    const startResize = (side) => (event) => {
+    const beginResize = (side, event) => {
         const canvasRect = elementRef.current.offsetParent.getBoundingClientRect();
 
         event.stopPropagation();
@@ -353,6 +366,9 @@ function CertificateElement({ element, formData, template, verifyCode, isEditing
         event.currentTarget.setPointerCapture(event.pointerId);
         onSelect(element.id);
     };
+
+    const handleResizeLeftStart = (event) => beginResize("left", event);
+    const handleResizeRightStart = (event) => beginResize("right", event);
 
     const handleResizeMove = (event) => {
         const resize = resizeRef.current;
@@ -470,7 +486,7 @@ function CertificateElement({ element, formData, template, verifyCode, isEditing
                     <span
                         className="resize-handle resize-handle--left editor-only"
                         aria-hidden="true"
-                        onPointerDown={startResize("left")}
+                        onPointerDown={handleResizeLeftStart}
                         onPointerMove={handleResizeMove}
                         onPointerUp={handleResizeEnd}
                         onPointerCancel={handleResizeEnd}
@@ -478,7 +494,7 @@ function CertificateElement({ element, formData, template, verifyCode, isEditing
                     <span
                         className="resize-handle resize-handle--right editor-only"
                         aria-hidden="true"
-                        onPointerDown={startResize("right")}
+                        onPointerDown={handleResizeRightStart}
                         onPointerMove={handleResizeMove}
                         onPointerUp={handleResizeEnd}
                         onPointerCancel={handleResizeEnd}

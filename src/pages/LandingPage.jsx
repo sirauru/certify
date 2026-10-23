@@ -132,12 +132,16 @@ function LandingPage() {
                             The page always shows the saved version, so editing a certificate after it was printed
                             changes what its link shows. Deleting the project makes the link stop working.
                         </p>
+                        <p className="prose">
+                            The page confirms the certificate was created on Certify. It does not confirm who made it
+                            or whether the details are true, so check with the issuer when it matters.
+                        </p>
                         <figure className="verify-mock">
                             <div className="verify-mock-card">
                                 <div className="verify-mock-banner">
                                     <BadgeCheck size={26} aria-hidden="true" />
                                     <div>
-                                        <p className="verify-mock-title">Certificate verified</p>
+                                        <p className="verify-mock-title">Certificate found</p>
                                         <p className="verify-mock-meta">Issued to Jane Doe · 21 October 2026</p>
                                     </div>
                                 </div>
@@ -176,20 +180,6 @@ function LandingPage() {
                 </section>
             </main>
 
-            <footer className="landing-footer">
-                <p>© {new Date().getFullYear()} Certify</p>
-                <nav aria-label="Footer">
-                    <Link to="/editor">Editor</Link>
-                    {user ? (
-                        <Link to="/certificates">My certificates</Link>
-                    ) : (
-                        <>
-                            <Link to="/login">Log in</Link>
-                            <Link to="/signup">Sign up</Link>
-                        </>
-                    )}
-                </nav>
-            </footer>
         </div>
     );
 }

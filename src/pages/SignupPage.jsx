@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Navigate } from "react-router";
+import { Link, Navigate } from "react-router";
 import AuthLayout from "../components/AuthLayout";
 import FormField from "../components/FormField";
 import GoogleButton from "../components/GoogleButton";
@@ -8,6 +8,7 @@ import useAuth from "../hooks/useAuth";
 import useFormValidation from "../hooks/useFormValidation";
 import useGoogleSignIn from "../hooks/useGoogleSignIn";
 import useOAuthError from "../hooks/useOAuthError";
+import usePageMeta from "../hooks/usePageMeta";
 import getAuthErrorMessage from "../lib/authErrors";
 import {
     validateConfirmPassword,
@@ -29,6 +30,12 @@ const validate = (values) => ({
 
 function SignupPage() {
     const { user, signUp } = useAuth();
+
+    usePageMeta({
+        title: "Sign up | Certify",
+        description: "Create a free Certify account to save and reopen your certificates.",
+        noindex: true
+    });
     const form = useFormValidation(INITIAL_VALUES, validate);
     const oauthError = useOAuthError();
     const google = useGoogleSignIn("/editor");
@@ -174,6 +181,10 @@ function SignupPage() {
             </form>
             <div className="auth-divider"><span>Or sign up with</span></div>
             <GoogleButton label="Continue with Google" isLoading={google.isLoading} onClick={google.start} />
+            <p className="auth-consent">
+                By signing up, you agree to the <Link to="/terms">Terms</Link> and{" "}
+                <Link to="/privacy">Privacy Policy</Link>.
+            </p>
         </AuthLayout>
     );
 }

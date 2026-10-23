@@ -1,3 +1,5 @@
+import getTemplateDecor from "./templateDecor";
+
 const BORDER_ID = "border";
 
 const SIGNER_X_BY_COUNT = {
@@ -9,12 +11,14 @@ const SIGNER_X_BY_COUNT = {
 /*  
  * DOCU: Builds certificate elements with positions relative to certificate size.  
  * The date is left out while the date field is empty, and each signer becomes four elements: signature, line, name, and role.  
- * @param {object} formData - Current form values, used for the date, the signer list, and the line color  
+ * @param {object} formData - Current form values, used for the date, the signer list, and the line color
+ * @param {string} templateId - Template whose corner artwork is added behind the other elements  
  * @returns {Array<object>} - Elements in layer order, each with id, type, label, x, y, and w  
  *  
  */
-function getDefaultElements(formData) {
+function getDefaultElements(formData, templateId) {
     const elements = [
+        ...getTemplateDecor(templateId),
         { id: "logo", type: "logo", label: "Logo", x: 35, y: 8, w: 30 },
         { id: "heading", type: "text", variant: "heading", field: "heading", label: "Heading", x: 10, y: 17, w: 80 },
         { id: "intro", type: "text", variant: "intro", field: "intro", label: "Intro", x: 10, y: 30.5, w: 80 },

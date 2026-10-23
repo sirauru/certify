@@ -186,6 +186,7 @@ function useProjectSync({ pages, setPages, projectIdParam, user, isAuthLoading, 
         return () => window.removeEventListener("beforeunload", handleBeforeUnload);
     }, [isDirty]);
 
+    /* eslint-disable react-hooks/set-state-in-effect */
     useEffect(() => {
         if (isAuthLoading) {
             return undefined;
@@ -264,6 +265,7 @@ function useProjectSync({ pages, setPages, projectIdParam, user, isAuthLoading, 
             isCancelled = true;
         };
     }, [projectIdParam, userId, isAuthLoading, setPages]);
+    /* eslint-enable react-hooks/set-state-in-effect */
 
     const hasError = Boolean(saveError) && failedKey === contentKey && !isSaving;
     let status = "idle";

@@ -1,13 +1,13 @@
 import "./Logo.css";
 
-function Logo({ variant = "light" }) {
+function Logo({ variant = "light", accent }) {
     return (
         <div className="logo">
             <svg
                 className="logo-icon"
                 viewBox="0 0 24 24"
                 fill="none"
-                stroke="currentColor"
+                stroke={accent || "currentColor"}
                 strokeWidth="2.2"
                 strokeLinecap="round"
                 strokeLinejoin="round"

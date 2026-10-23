@@ -7,6 +7,7 @@ import useAuth from "../hooks/useAuth";
 import useFormValidation from "../hooks/useFormValidation";
 import useGoogleSignIn from "../hooks/useGoogleSignIn";
 import useOAuthError from "../hooks/useOAuthError";
+import usePageMeta from "../hooks/usePageMeta";
 import getAuthErrorMessage from "../lib/authErrors";
 import { clearDestination, peekDestination } from "../lib/authRedirect";
 import { validateCurrentPassword, validateEmail } from "../lib/validators";
@@ -20,6 +21,12 @@ const validate = (values) => ({
 
 function LoginPage() {
     const { user, signIn } = useAuth();
+
+    usePageMeta({
+        title: "Log in | Certify",
+        description: "Log in to Certify to save and reopen your certificates.",
+        noindex: true
+    });
     const location = useLocation();
     const form = useFormValidation(INITIAL_VALUES, validate);
     const oauthError = useOAuthError();

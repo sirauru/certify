@@ -135,3 +135,14 @@
     grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
     gap: 12px;
 }
+
+.auth-consent {
+    margin-top: 14px;
+    font-size: 0.78rem;
+    text-align: center;
+    color: var(--color-muted);
+}
+
+.auth-consent a {
+    color: var(--color-accent);
+}

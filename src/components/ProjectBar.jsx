@@ -1,9 +1,13 @@
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { AlertCircle, Check, Loader2 } from "lucide-react";
 import "./ProjectBar.css";
 
 const SLOT_ID = "header-actions";
+
+const subscribe = () => () => {};
+const getSlot = () => document.getElementById(SLOT_ID);
+const getServerSlot = () => null;
 
 const STATUS_ICONS = {
     saving: <Loader2 className="status-icon status-icon--spin" size={14} aria-hidden="true" />,
@@ -13,11 +17,7 @@ const STATUS_ICONS = {
 };
 
 function ProjectBar({ user, projectName, onNameChange, status, statusText, isSaving, onSave }) {
-    const [slot, setSlot] = useState(null);
-
-    useEffect(() => {
-        setSlot(document.getElementById(SLOT_ID));
-    }, []);
+    const slot = useSyncExternalStore(subscribe, getSlot, getServerSlot);
 
     if (!slot) {
         return null;

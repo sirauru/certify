@@ -34,7 +34,7 @@ async function buildCertificatesPdf(elements, { width = 2000, format = "png" } =
         const imageData = await capture(element, {
             pixelRatio: width / element.offsetWidth,
             filter: (node) => !(node.classList && node.classList.contains("editor-only")),
-            ...(isJpeg ? { quality: JPEG_QUALITY, backgroundColor: "#ffffff" } : {})
+            ...(isJpeg ? { quality: JPEG_QUALITY } : {})
         });
 
         if (index > 0) {

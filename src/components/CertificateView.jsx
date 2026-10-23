@@ -1,5 +1,5 @@
 import CertificateElement from "./CertificateElement";
-import TemplateDecor from "./TemplateDecor";
+import { BORDER_ID } from "../data/defaultLayout";
 import useSettings from "../hooks/useSettings";
 import "./CertificateView.css";
 
@@ -23,6 +23,11 @@ function CertificateView({
     const certificateStyle = {
         "--cert-primary": formData.primaryColor,
         "--cert-secondary": formData.secondaryColor
+    };
+
+    const handleBorderClick = (event) => {
+        event.stopPropagation();
+        onSelect(BORDER_ID);
     };
 
     const handleBackgroundClick = () => {
@@ -57,7 +62,14 @@ function CertificateView({
                 onClick={handleBackgroundClick}
             >
                 {showBorder && <div className="certificate-frame" aria-hidden="true"></div>}
-                <TemplateDecor templateId={template.id} />
+                {showBorder && isEditing && (
+                    <div className="frame-hit editor-only" aria-hidden="true">
+                        <div className="frame-hit-strip frame-hit-strip--top" onClick={handleBorderClick}></div>
+                        <div className="frame-hit-strip frame-hit-strip--right" onClick={handleBorderClick}></div>
+                        <div className="frame-hit-strip frame-hit-strip--bottom" onClick={handleBorderClick}></div>
+                        <div className="frame-hit-strip frame-hit-strip--left" onClick={handleBorderClick}></div>
+                    </div>
+                )}
                 {showBorder && isBorderSelected && (
                     <div className="frame-highlight editor-only" aria-hidden="true"></div>
                 )}

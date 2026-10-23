@@ -22,6 +22,7 @@ import Breadcrumb from "../components/Breadcrumb";
 import { getVerifyCode } from "../lib/verify";
 import useSettings from "../hooks/useSettings";
 import useConfirm from "../hooks/useConfirm";
+import usePageMeta from "../hooks/usePageMeta";
 import { getQualityWidth } from "../data/settings";
 import getVerifyUrl from "../lib/verifyUrl";
 import PagePlaceholder from "../components/PagePlaceholder";
@@ -68,6 +69,12 @@ function EditorPage() {
   const { settings } = useSettings();
   const confirm = useConfirm();
   const { projectId: projectIdParam } = useParams();
+
+  usePageMeta({
+      title: projectIdParam ? "Your certificate | Certify" : "Certificate Editor | Certify",
+      description: "Design a certificate online for free. Choose a template, edit text, signatures, and layout, then download a print-ready PDF.",
+      noindex: Boolean(projectIdParam)
+  });
   const [isEditing, setIsEditing] = useState(false);
   const [activeTool, setActiveTool] = useState("templates");
   const [selectedElementId, setSelectedElementId] = useState(null);

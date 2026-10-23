@@ -6,6 +6,7 @@ import PagePlaceholder from "../components/PagePlaceholder";
 import templates from "../data/templates";
 import { pageFromRow, sanitizePublicPage } from "../lib/projectData";
 import { fetchCertificateByCode } from "../lib/verify";
+import usePageMeta from "../hooks/usePageMeta";
 import getPageElements from "../utils/pageElements";
 import "./VerifyPage.css";
 
@@ -13,6 +14,12 @@ const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: "long" });
 
 function VerifyPage() {
     const { code } = useParams();
+
+    usePageMeta({
+        title: "Certificate | Certify",
+        description: "A certificate saved on Certify.",
+        noindex: true
+    });
     const [result, setResult] = useState({ code: null, certificate: null, hasError: false });
 
     useEffect(() => {
@@ -84,7 +91,7 @@ function VerifyPage() {
                 <div className="verify-banner">
                     <BadgeCheck className="verify-icon" size={28} aria-hidden="true" />
                     <div>
-                        <h1 id="verify-title" className="verify-title">Certificate verified</h1>
+                        <h1 id="verify-title" className="verify-title">Certificate found</h1>
                         <p className="verify-meta">
                             {recipientName ? `Issued to ${recipientName} · ` : "Issued "}
                             {recipientName ? issuedOn : `on ${issuedOn}`}
@@ -100,7 +107,10 @@ function VerifyPage() {
                     verifyCode={code}
                 />
             </section>
-            <p className="verify-note">This certificate exists in Certify's records.</p>
+            <p className="verify-note">
+                This confirms the certificate was created and saved on Certify. Certify does not verify who
+                issued it or whether its details are true.
+            </p>
         </main>
     );
 }

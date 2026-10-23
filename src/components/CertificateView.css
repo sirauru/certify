@@ -155,32 +155,6 @@
   background-color: #fdf9ee;
 }
 
-.certificate[data-template="academic-excellence"] .certificate-frame::after,
-.certificate[data-template="outstanding-achievement"]
-  .certificate-frame::after {
-  content: "";
-  position: absolute;
-  inset: -1.2cqw;
-  pointer-events: none;
-  background:
-    linear-gradient(var(--cert-primary), var(--cert-primary)) top left / 5cqw
-      0.5cqw no-repeat,
-    linear-gradient(var(--cert-primary), var(--cert-primary)) top left / 0.5cqw
-      5cqw no-repeat,
-    linear-gradient(var(--cert-primary), var(--cert-primary)) top right / 5cqw
-      0.5cqw no-repeat,
-    linear-gradient(var(--cert-primary), var(--cert-primary)) top right / 0.5cqw
-      5cqw no-repeat,
-    linear-gradient(var(--cert-primary), var(--cert-primary)) bottom left / 5cqw
-      0.5cqw no-repeat,
-    linear-gradient(var(--cert-primary), var(--cert-primary)) bottom left /
-      0.5cqw 5cqw no-repeat,
-    linear-gradient(var(--cert-primary), var(--cert-primary)) bottom right /
-      5cqw 0.5cqw no-repeat,
-    linear-gradient(var(--cert-primary), var(--cert-primary)) bottom right /
-      0.5cqw 5cqw no-repeat;
-}
-
 .certificate[data-template="academic-excellence"] {
   font-family: "Playfair Display", serif;
 }
@@ -199,9 +173,7 @@
 
 .certificate[data-template="course-completion"] {
   font-family: "Poppins", sans-serif;
-  background:
-    linear-gradient(135deg, var(--cert-secondary) 0 9%, transparent 9%),
-    linear-gradient(-45deg, var(--cert-primary) 0 9%, transparent 9%), #ffffff;
+  background-color: #ffffff;
 }
 
 .certificate[data-template="course-completion"] .certificate-frame {
@@ -241,23 +213,7 @@
 
 .certificate[data-template="workshop-participation"] {
   font-family: "Poppins", sans-serif;
-  background:
-    radial-gradient(
-      circle at 0% 0%,
-      color-mix(in srgb, var(--cert-secondary) 55%, transparent) 0 22%,
-      transparent 22.5%
-    ),
-    radial-gradient(
-      circle at 100% 100%,
-      color-mix(in srgb, var(--cert-primary) 35%, transparent) 0 26%,
-      transparent 26.5%
-    ),
-    radial-gradient(
-      circle at 100% 0%,
-      color-mix(in srgb, var(--cert-secondary) 25%, transparent) 0 12%,
-      transparent 12.5%
-    ),
-    #ffffff;
+  background-color: #ffffff;
 }
 
 .certificate[data-template="workshop-participation"] .certificate-frame {
@@ -366,15 +322,6 @@
   background-size: calc(var(--grid-step) * 1%) calc(var(--grid-step) * 1%);
 }
 
-.template-decor {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
 /* Royal Diploma */
 .certificate[data-template="royal-diploma"] {
   font-family: "Playfair Display", serif;
@@ -408,20 +355,7 @@
 /* Corporate Merit */
 .certificate[data-template="corporate-merit"] {
   font-family: "Poppins", sans-serif;
-  background:
-    linear-gradient(
-      115deg,
-      var(--cert-primary) 0 9%,
-      var(--cert-secondary) 9% 10.5%,
-      transparent 10.5%
-    ),
-    linear-gradient(
-      295deg,
-      var(--cert-primary) 0 9%,
-      var(--cert-secondary) 9% 10.5%,
-      transparent 10.5%
-    ),
-    #ffffff;
+  background-color: #ffffff;
 }
 
 .certificate[data-template="corporate-merit"] .certificate-frame {
@@ -492,30 +426,6 @@
     color-mix(in srgb, var(--cert-secondary) 45%, transparent);
 }
 
-.certificate[data-template="tech-bootcamp"] .certificate-frame::after {
-  content: "";
-  position: absolute;
-  inset: -0.9cqw;
-  pointer-events: none;
-  background:
-    linear-gradient(var(--cert-secondary), var(--cert-secondary)) top left /
-      6cqw 0.6cqw no-repeat,
-    linear-gradient(var(--cert-secondary), var(--cert-secondary)) top left /
-      0.6cqw 6cqw no-repeat,
-    linear-gradient(var(--cert-secondary), var(--cert-secondary)) top right /
-      6cqw 0.6cqw no-repeat,
-    linear-gradient(var(--cert-secondary), var(--cert-secondary)) top right /
-      0.6cqw 6cqw no-repeat,
-    linear-gradient(var(--cert-secondary), var(--cert-secondary)) bottom left /
-      6cqw 0.6cqw no-repeat,
-    linear-gradient(var(--cert-secondary), var(--cert-secondary)) bottom left /
-      0.6cqw 6cqw no-repeat,
-    linear-gradient(var(--cert-secondary), var(--cert-secondary)) bottom right /
-      6cqw 0.6cqw no-repeat,
-    linear-gradient(var(--cert-secondary), var(--cert-secondary)) bottom right /
-      0.6cqw 6cqw no-repeat;
-}
-
 .certificate[data-template="tech-bootcamp"] .logo-text--dark {
   color: #e0f2fe;
 }
@@ -574,4 +484,52 @@
 .certificate[data-template="star-student"] .certificate-frame {
   border: 0.6cqw dashed var(--cert-primary);
   border-radius: 3cqw;
+}
+
+.cert-element > *:not(.editor-only) {
+  opacity: var(--el-opacity, 1);
+}
+
+.frame-hit {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.frame-hit-strip {
+  position: absolute;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.frame-hit-strip:hover {
+  background-color: rgba(47, 158, 117, 0.14);
+}
+
+.frame-hit-strip--top {
+  top: 1cqw;
+  right: 1cqw;
+  left: 1cqw;
+  height: 3.4cqw;
+}
+
+.frame-hit-strip--bottom {
+  right: 1cqw;
+  bottom: 1cqw;
+  left: 1cqw;
+  height: 3.4cqw;
+}
+
+.frame-hit-strip--left {
+  top: 1cqw;
+  bottom: 1cqw;
+  left: 1cqw;
+  width: 3.4cqw;
+}
+
+.frame-hit-strip--right {
+  top: 1cqw;
+  right: 1cqw;
+  bottom: 1cqw;
+  width: 3.4cqw;
 }

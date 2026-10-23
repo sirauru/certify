@@ -19,7 +19,7 @@ function AssetPanel({ onAddAsset, isFull, colors }) {
                     aria-label={`Add ${asset.label}`}
                 >
                     <span className="asset-thumb" aria-hidden="true">
-                        <AssetGraphic assetId={asset.id} className="asset-thumb-graphic" />
+                        <AssetGraphic assetId={asset.id} className="asset-thumb-graphic" colors={colors} />
                     </span>
                     <span className="asset-name">{asset.label}</span>
                 </button>
