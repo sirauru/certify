@@ -7,7 +7,7 @@ import PropertiesPanel from "../components/PropertiesPanel";
 import ExportStage from "../components/ExportStage";
 import templates from "../data/templates";
 import { MAX_SIGNERS } from "../data/initialFormData";
-import { MAX_PAGES, createPage, duplicatePage } from "../data/pages";
+import { MAX_PAGES } from "../data/pages";
 import { BORDER_ID } from "../data/defaultLayout";
 import ASSETS from "../data/assets";
 import getPageElements from "../utils/pageElements";
@@ -21,15 +21,14 @@ import MobileViewTabs from "../components/MobileViewTabs";
 import Breadcrumb from "../components/Breadcrumb";
 import { getVerifyCode } from "../lib/verify";
 import useSettings from "../hooks/useSettings";
-import useConfirm from "../hooks/useConfirm";
 import usePageMeta from "../hooks/usePageMeta";
 import { getQualityWidth } from "../data/settings";
 import getVerifyUrl from "../lib/verifyUrl";
 import PagePlaceholder from "../components/PagePlaceholder";
+import useLayoutHistory from "../hooks/useLayoutHistory";
+import useEditorPages from "../hooks/useEditorPages";
 
 const MAX_CUSTOM_ELEMENTS = 20;
-const MAX_HISTORY = 50;
-const UPDATE_MERGE_MS = 700;
 const NON_TEXT_INPUTS = [
   "range",
   "color",
@@ -39,27 +38,24 @@ const NON_TEXT_INPUTS = [
   "file",
   "submit",
 ];
-const EMPTY_HISTORY = { past: [], future: [] };
-
-/*
- * DOCU: Copies page layout data for undo and redo.
- * @param {object} page - Page to take the snapshot from
- * @returns {object} - Layout overrides, layer order, border state, and added elements
- *
- */
-function getLayoutSnapshot(page) {
-  return {
-    layoutOverrides: page.layoutOverrides,
-    layerOrder: page.layerOrder,
-    isBorderVisible: page.isBorderVisible,
-    customElements: page.customElements,
-  };
-}
-
 function EditorPage() {
-  const [pages, setPages] = useState(() => [createPage(1, templates[0])]);
-  const [activePageId, setActivePageId] = useState(1);
-  const [histories, setHistories] = useState({});
+  const {
+    pages,
+    setPages,
+    activePage,
+    activePageId,
+    handleProjectLoaded: loadEditorPages,
+    resetProject,
+    addPage,
+    deletePage,
+    duplicatePage,
+    movePage,
+    selectPage,
+  } = useEditorPages({
+    initialTemplate: templates[0],
+    templates,
+    maxPages: MAX_PAGES,
+  });
   const [exportJob, setExportJob] = useState(null);
   const [exportError, setExportError] = useState("");
   const [uploadError, setUploadError] = useState("");
@@ -67,7 +63,6 @@ function EditorPage() {
   const [mobileView, setMobileView] = useState("primary");
   const { user, isLoading: isAuthLoading } = useAuth();
   const { settings } = useSettings();
-  const confirm = useConfirm();
   const { projectId: projectIdParam } = useParams();
 
   usePageMeta({
@@ -78,15 +73,12 @@ function EditorPage() {
   const [isEditing, setIsEditing] = useState(false);
   const [activeTool, setActiveTool] = useState("templates");
   const [selectedElementId, setSelectedElementId] = useState(null);
-  const nextPageIdRef = useRef(2);
-  const lastUpdateRef = useRef({ id: null, time: 0 });
   const shortcutsRef = useRef(null);
 
   const handleProjectLoaded = (loadedPages) => {
-    nextPageIdRef.current = loadedPages.length + 1;
-    lastUpdateRef.current = { id: null, time: 0 };
-    setActivePageId(1);
-    setHistories({});
+    loadEditorPages(loadedPages);
+    resetUpdateMerge();
+    clearHistory();
     setSelectedElementId(null);
   };
 
@@ -96,13 +88,9 @@ function EditorPage() {
    *
    */
   const handleProjectReset = () => {
-    const blankPages = [createPage(1, templates[0])];
-
-    nextPageIdRef.current = 2;
-    lastUpdateRef.current = { id: null, time: 0 };
-    setPages(blankPages);
-    setActivePageId(1);
-    setHistories({});
+    const blankPages = resetProject();
+    resetUpdateMerge();
+    clearHistory();
     setSelectedElementId(null);
     setIsEditing(false);
 
@@ -120,7 +108,6 @@ function EditorPage() {
     autosave: settings.autosave
   });
 
-  const activePage = pages.find((page) => page.id === activePageId) || pages[0];
   const formData = activePage.formData;
   const selectedTemplate = templates.find(
     (template) => template.id === activePage.templateId,
@@ -129,7 +116,6 @@ function EditorPage() {
   const isCustomFull = activePage.customElements.length >= MAX_CUSTOM_ELEMENTS;
   const hasQr = elements.some((element) => element.type === "qr");
   const isExporting = exportJob !== null;
-  const activeHistory = histories[activePage.id] || EMPTY_HISTORY;
   const activePageNumber =
     pages.findIndex((page) => page.id === activePage.id) + 1;
 
@@ -153,6 +139,17 @@ function EditorPage() {
       }),
     );
   };
+
+  const {
+    activeHistory,
+    clearHistory,
+    recordHistory,
+    recordElementUpdate,
+    removePageHistory,
+    resetUpdateMerge,
+    undo: handleUndo,
+    redo: handleRedo,
+  } = useLayoutHistory({ page: activePage, updatePage });
 
   const updateActivePage = (change) => {
     updatePage(activePage.id, change);
@@ -361,199 +358,47 @@ function EditorPage() {
     startExport(pages, "certificates.pdf");
   };
 
-  const takePageId = () => {
-    const id = nextPageIdRef.current;
-
-    nextPageIdRef.current += 1;
-
-    return id;
-  };
-
-  /*
-   * DOCU: Inserts a page after the target, activates it, and clears element selection.
-   * @param {object} newPage - Page to insert
-   * @param {number} afterPageId - Id of the page it goes after
-   *
-   */
-  const insertPage = (newPage, afterPageId) => {
-    setPages((previous) => {
-      const index = previous.findIndex((page) => page.id === afterPageId);
-      const next = [...previous];
-
-      next.splice(index + 1, 0, newPage);
-
-      return next;
-    });
-    lastUpdateRef.current = { id: null, time: 0 };
-    setSelectedElementId(null);
-    setActivePageId(newPage.id);
-  };
-
   const handleSelectPage = (pageId) => {
-    if (pageId === activePage.id) {
+    if (pageId === activePageId) {
       return;
     }
 
-    lastUpdateRef.current = { id: null, time: 0 };
+    resetUpdateMerge();
     setSelectedElementId(null);
-    setActivePageId(pageId);
+    selectPage(pageId);
   };
 
-  /*
-   * DOCU: Appends a page using the specified template or the active page's template.
-   * @param {string} [templateId] - Template for the new page
-   *
-   */
   const handleAddPage = (templateId) => {
-    if (pages.length >= MAX_PAGES) {
-      return;
+    if (addPage(templateId, selectedTemplate)) {
+      resetUpdateMerge();
+      setSelectedElementId(null);
     }
-
-    const template =
-      templates.find((item) => item.id === templateId) || selectedTemplate;
-
-    insertPage(createPage(takePageId(), template), pages[pages.length - 1].id);
   };
 
   const handleDuplicatePage = (pageId) => {
-    const source = pages.find((page) => page.id === pageId);
-
-    if (!source || pages.length >= MAX_PAGES) {
-      return;
+    if (duplicatePage(pageId)) {
+      resetUpdateMerge();
+      setSelectedElementId(null);
     }
-
-    insertPage(duplicatePage(source, takePageId()), pageId);
   };
 
-  /*  
-   * DOCU: Asks for confirmation, then deletes a page and selects its neighbor.  
-   * @param {number} pageId - Id of the page to delete  
-   *  
-   */
   const handleDeletePage = async (pageId) => {
-      const index = pages.findIndex((page) => page.id === pageId);
+    const result = await deletePage(pageId);
 
-      if (index === -1 || pages.length <= 1) {
-          return;
-      }
+    if (!result.deleted) {
+      return;
+    }
 
-      const remaining = pages.filter((page) => page.id !== pageId);
-      const neighborId = remaining[Math.min(index, remaining.length - 1)].id;
-      const wasActive = pageId === activePage.id;
+    removePageHistory(pageId);
 
-      const confirmed = await confirm({
-          title: "Delete this page?",
-          message: "This page and its changes will be removed. This can't be undone.",
-          confirmLabel: "Delete page",
-          tone: "danger"
-      });
-
-      if (!confirmed) {
-          return;
-      }
-
-      if (wasActive) {
-          lastUpdateRef.current = { id: null, time: 0 };
-          setSelectedElementId(null);
-          setActivePageId(neighborId);
-      }
-
-      setPages((previous) => (
-          previous.length <= 1 ? previous : previous.filter((page) => page.id !== pageId)
-      ));
-      setHistories((previous) => {
-          const next = { ...previous };
-
-          delete next[pageId];
-
-          return next;
-      });
+    if (result.wasActive) {
+      resetUpdateMerge();
+      setSelectedElementId(null);
+    }
   };
 
-  /*
-   * DOCU: Moves a page up or down, changing its PDF order.
-   * @param {number} pageId - Id of the page to move
-   * @param {number} direction - -1 to move up, 1 to move down
-   *
-   */
   const handleMovePage = (pageId, direction) => {
-    setPages((previous) => {
-      const index = previous.findIndex((page) => page.id === pageId);
-      const target = index + direction;
-
-      if (index === -1 || target < 0 || target >= previous.length) {
-        return previous;
-      }
-
-      const next = [...previous];
-
-      [next[index], next[target]] = [next[target], next[index]];
-
-      return next;
-    });
-  };
-
-  /*
-   * DOCU: Adds the active page layout to undo history and clears redo history.
-   * Call it right before a change so Ctrl+Z can bring the layout back to how it is now.
-   *
-   */
-  const recordHistory = () => {
-    const snapshot = getLayoutSnapshot(activePage);
-    const pageId = activePage.id;
-
-    lastUpdateRef.current = { id: null, time: 0 };
-    setHistories((previous) => {
-      const current = previous[pageId] || EMPTY_HISTORY;
-
-      return {
-        ...previous,
-        [pageId]: {
-          past: [...current.past, snapshot].slice(-MAX_HISTORY),
-          future: [],
-        },
-      };
-    });
-  };
-
-  const handleUndo = () => {
-    if (activeHistory.past.length === 0) {
-      return;
-    }
-
-    const pageId = activePage.id;
-    const previousSnapshot = activeHistory.past[activeHistory.past.length - 1];
-    const currentSnapshot = getLayoutSnapshot(activePage);
-
-    lastUpdateRef.current = { id: null, time: 0 };
-    setHistories((previous) => ({
-      ...previous,
-      [pageId]: {
-        past: activeHistory.past.slice(0, -1),
-        future: [...activeHistory.future, currentSnapshot],
-      },
-    }));
-    updatePage(pageId, previousSnapshot);
-  };
-
-  const handleRedo = () => {
-    if (activeHistory.future.length === 0) {
-      return;
-    }
-
-    const pageId = activePage.id;
-    const nextSnapshot = activeHistory.future[activeHistory.future.length - 1];
-    const currentSnapshot = getLayoutSnapshot(activePage);
-
-    lastUpdateRef.current = { id: null, time: 0 };
-    setHistories((previous) => ({
-      ...previous,
-      [pageId]: {
-        past: [...activeHistory.past, currentSnapshot],
-        future: activeHistory.future.slice(0, -1),
-      },
-    }));
-    updatePage(pageId, nextSnapshot);
+    movePage(pageId, direction);
   };
 
   const applyElementChanges = (elementId, changes) => {
@@ -583,14 +428,7 @@ function EditorPage() {
    *
    */
   const handleUpdateElement = (elementId, changes) => {
-    const now = Date.now();
-    const last = lastUpdateRef.current;
-
-    if (last.id !== elementId || now - last.time > UPDATE_MERGE_MS) {
-      recordHistory();
-    }
-
-    lastUpdateRef.current = { id: elementId, time: now };
+    recordElementUpdate(elementId);
     applyElementChanges(elementId, changes);
   };
 

@@ -299,3 +299,15 @@
   overflow-wrap: anywhere;
   color: var(--color-accent);
 }
+
+.certificate-form .primary-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.certificate-form .primary-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
