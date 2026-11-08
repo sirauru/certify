@@ -21,9 +21,27 @@
     gap: 8px 20px;
 }
 
+.site-footer__links,
+.site-footer__useful-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+}
+
+.site-footer__useful-links {
+    gap: 8px 16px;
+}
+
 .site-footer a {
     color: inherit;
     text-underline-offset: 3px;
+}
+
+.site-footer__useful-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
 }
 
 .site-footer a:hover {

@@ -2,7 +2,7 @@
 
 Design certificates that are ready to share and print. Certify is a free online certificate maker for awards, diplomas, course completions, and more. Each saved certificate can have its own public page and QR code.
 
-Live: https://certify-free-online.vercel.app
+Check it out [here](https://certify-free-online.vercel.app)
 
 ![Certify landing page](docs/screenshots/landing.png)
 

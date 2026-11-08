@@ -2,7 +2,6 @@ import { Link } from "react-router";
 import { ArrowRight, BadgeCheck } from "lucide-react";
 import LandingDemo from "../components/LandingDemo";
 import { MAX_PAGES } from "../data/pages";
-import useAuth from "../hooks/useAuth";
 import "./LandingPage.css";
 
 const STEPS = [
@@ -62,8 +61,6 @@ const FAQ = [
 ];
 
 function LandingPage() {
-    const { user } = useAuth();
-
     const steps = STEPS.map((step) => (
         <li key={step.title}>
             <div>
@@ -164,20 +161,6 @@ function LandingPage() {
                     <div className="section-body faq">{questions}</div>
                 </section>
 
-                <section className="cta-panel" aria-labelledby="cta-title">
-                    <h2 id="cta-title" className="cta-title">Make your first certificate.</h2>
-                    <div className="cta-actions">
-                        <Link className="landing-button landing-button--mint" to="/editor">
-                            <span>Open the editor</span>
-                            <ArrowRight size={18} aria-hidden="true" />
-                        </Link>
-                        {user ? (
-                            <Link className="cta-link" to="/certificates">My certificates</Link>
-                        ) : (
-                            <Link className="cta-link" to="/signup">Create an account</Link>
-                        )}
-                    </div>
-                </section>
             </main>
 
         </div>
