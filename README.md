@@ -10,7 +10,7 @@ Check it out [here](https://certify-free-online.vercel.app)
 
 ## What it is
 
-Certify brings certificate design, export, and sharing together in one place. Start with a template or a blank canvas, personalize the layout, and export a polished certificate as a PDF or image.
+Certify brings certificate design, export, and sharing together in one place. Start with a template, personalize the layout, and export a polished certificate as a PDF.
 
 For saved certificates, Certify can also create a unique link and QR code that open a public page. That page confirms the certificate was created on Certify; it does not verify who issued it or whether its details are true.
 
@@ -45,8 +45,8 @@ Eleven starting designs for different occasions:
 ## Export and sharing
 
 - Export a single certificate or an entire project
-- Download an A4 landscape PDF, PNG, or JPEG
-- Choose standard, high, or print quality for exports
+- Download an A4 landscape PDF, with one certificate per page
+- Choose standard, high, or print quality and PNG or JPEG rendering for the PDF
 - Give each saved certificate its own public link and QR code
 - Open a public certificate page without an account
 

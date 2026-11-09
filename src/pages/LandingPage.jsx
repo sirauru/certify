@@ -4,10 +4,12 @@ import LandingDemo from "../components/LandingDemo";
 import { MAX_PAGES } from "../data/pages";
 import "./LandingPage.css";
 
+const TEMPLATE_COUNT_WORD = "Eleven";
+
 const STEPS = [
     {
         title: "Choose a template",
-        text: "Five designs: academic excellence, course completion, employee of the month, workshop participation, and outstanding achievement. Each brings its own type, border, and colors, and the colors are yours to change."
+        text: `Choose from ${TEMPLATE_COUNT_WORD.toLowerCase()} designs for occasions including academic excellence, course completion, workplace recognition, and diplomas. Each brings its own type, border, and colors, and the colors are yours to change.`
     },
     {
         title: "Make it yours",
@@ -20,11 +22,11 @@ const STEPS = [
 ];
 
 const FEATURES = [
-    { term: "Templates", text: "Five, with live color and font changes." },
+    { term: "Templates", text: `${TEMPLATE_COUNT_WORD}, with live color and font changes.` },
     { term: "Editing", text: "Drag, resize, layer, undo and redo, snap to a grid. Add text, images, shapes, and badges." },
     { term: "Signatures", text: "Upload an image, or draw one with a mouse, finger, or stylus." },
     { term: "Many recipients", text: `Duplicate a certificate for each person and download them all in one PDF. Up to ${MAX_PAGES} pages per project.` },
-    { term: "PDF", text: "A4 landscape in three quality levels, as sharp PNG or a smaller JPEG." },
+    { term: "PDF", text: "Download A4 landscape certificates in standard, high, or print quality." },
     { term: "Accounts", text: "Sign in with email or Google. Projects save automatically and reopen from My Certificates." },
     { term: "Devices", text: "Works on desktop, tablet, and phone." }
 ];
